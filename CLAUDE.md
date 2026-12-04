@@ -1,3 +1,15 @@
+> **FOUNDER LOCK — 4 DEC 2026: The Nashling Atelier (Nashlings, Nashling Studio, NASHES Plus, On-Demand, payments, NNI/NDI, Side Plans; ALL AGENTS).** Seven Founder blueprints are locked in [docs/founder/blueprints-20261204](docs/founder/blueprints-20261204/). Read [The Nashling Atelier playbook](docs/founder/THE_NASHLING_ATELIER_PLAYBOOK.md) and the matching blueprint before working in any of these areas.
+> - **One paid plan:** NASHES Plus, USD 10.99 a month. Every consumer AI feature is in Plus. No AI credits or top-ups.
+> - **Free stays free:** NNI, search, NashIt, groups, voting, chat, calls and a complete basic Nashling.
+> - **On-Demand:** only Exclusive Digital Collectibles and Gifting, from GHS 20.
+> - **Payments:** StoreKit 2 and Google Play Billing for digital purchases in the app; Paystack for web and physical purchases; no Hubtel. The server verifies every entitlement.
+> - **NNI and NDI:** NNI is free and deterministic; NDI is Plus only.
+> - **Side Plans:** Plus only.
+> - **Nashling Studio:** 2D now, in Settings one tap from You; 3D later. Its boards need Founder approval before any build.
+> - **Later work:** Blender rigging and hand animation, as set out in the playbook.
+>
+> This is approved direction, not live features. It does not authorise spending, store products, production migrations or release.
+
 > **RAILWAY TEST DEPLOYS — 3 DEC 2026:** every push to `main` deploys to Railway for testing (project energetic-wisdom, service Nashes, auto-deploy from `main`). After pushing, check the build finished; fix and push again if it failed. This is not an OTA or store release.
 
 > **AI PROVIDERS — 3 DEC 2026:** Gemini is replaced. AI is OpenAI first with Anthropic (Claude) as fallback, routed per task through `supabase/functions/_shared/ai-router.ts`; keys and models in [the services list](docs/operations/NASHES_GOOGLE_SERVICES.md#ai-providers-founder-3-dec-2026-gemini-replaced).

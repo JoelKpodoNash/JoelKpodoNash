@@ -1,0 +1,211 @@
+ NASHES / ARCHITECTURE SERIES
+
+
+ Payment, Billing & Revenue Architecture
+ Store payments, direct commerce, unified entitlements and financial operations.
+
+
+
+ Version 2.0 | Proposed implementation specification
+
+ Approved product decisions are distinguished from engineering proposals. No production changes are
+ implied. Provider availability, current prices and regulatory requirements must be verified before launch.
+
+
+
+
+ Contents
+ 01 Commercial policy and product classification
+
+ 02 Payment channel architecture
+
+ 03 Unified billing and entitlement service
+
+ 04 Settlement, gifting and refunds
+
+ 05 Security and administrative controls
+
+ 06 Financial assumptions and rollout
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                     1
+ 01 / TECHNICAL SPECIFICATION
+
+
+ Commercial policy and product classification
+ Approved direction
+ One NASHES Plus subscription at USD 10.99 per month. Free core planning remains available.
+ On-Demand digital collectibles and gifting are optional; minimum approved purchase is GHS 20. No AI
+ credits or pay-per-prompt charges.
+
+ Digital products
+ Use Apple StoreKit and Google Play Billing for in-app Plus, digital Nashlings, outfits and digital gifts
+ where required. Website purchases may unlock the same account entitlement subject to storefront rules.
+ Do not steer Ghana storefront users to external digital checkout from the app.
+
+ Physical commerce
+ Use direct payments for food, accommodation, transport, physical gifts and real-world experiences. Keep
+ mixed digital/physical baskets separate. Apple Pay is a payment method, not StoreKit. Do not assume
+ Apple Pay is available to Ghanaian cards or merchants.
+
+ Existing business revenue
+ Keep business maintenance, booking commissions and sponsorship contracts separate from consumer
+ subscriptions. Do not change existing commercial terms in this blueprint.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                   2
+ 02 / TECHNICAL SPECIFICATION
+
+
+ Payment channel architecture
+ Routing
+ Classify each SKU server-side as digital subscription, digital consumable/non-consumable, physical
+ service or business invoice. Resolve platform, storefront and eligibility before returning allowed payment
+ methods. Never trust a client-supplied classification.
+
+ iOS
+ Use StoreKit 2 via a maintained React Native native bridge or billing SDK; Expo development builds
+ required. Fetch localized product metadata, purchase, handle pending transactions, restore purchases,
+ finish verified transactions. Verify signed transaction data on server and consume App Store Server
+ Notifications V2.
+
+ Android
+ Use Google Play Billing through a maintained native bridge. Fetch product details and offers, launch
+ billing, handle pending purchases, verify purchase token through Android Publisher API, acknowledge
+ within required window, consume only consumables. Process RTDN through Pub/Sub and re-query
+ authoritative status.
+
+ Web and physical checkout
+ Integrate a Ghana-capable PSP (Paystack preferred; Stripe if eligible). Support MTN MoMo,
+ Telecel Cash, AT Money, Visa/Mastercard and Apple Pay where supported. Hosted checkout or provider
+ SDK; server creates session, signed webhook confirms payment. Never store raw card details or MoMo
+ PIN.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                     3
+ 03 / TECHNICAL SPECIFICATION
+
+
+ Unified billing and entitlement service
+ Data model
+ products(id, type, entitlement_key); channel_skus(product_id, platform, storefront, external_id); orders(id,
+ user_id, currency, amount_minor, status); payment_attempts(order_id, provider, reference);
+ subscriptions(user_id, source, external_id, state, expires_at); entitlements(user_id, key, valid_until,
+ source); webhook_events(provider, event_id, hash, status); ledger_entries(order_id, account, debit,
+ credit, currency). Unique provider references and event IDs.
+
+ State machine
+ Created -> pending -> verified paid -> fulfilled; failed/cancelled/expired are explicit states. Subscription
+ active, grace, hold, expired, revoked and refunded are mapped from provider truth. Cancellation does not
+ immediately remove paid access. Permanent collectibles persist unless refunded or revoked.
+
+ API contracts
+ POST /billing/checkout validates SKU and returns channel-specific checkout. POST /billing/verify verifies
+ native purchase. POST /webhooks/{provider} verifies signature and queues event. GET /me/entitlements
+ returns authoritative access. POST /billing/restore reconciles verified purchases. Require auth,
+ ownership checks and idempotency keys.
+
+ Cross-device access
+ Bind provider purchase to authenticated NASHES account using appAccountToken or obfuscated
+ account ID where supported. Prevent duplicate active subscriptions across channels; show existing
+ subscription and manage it through original provider. Never unlock solely from client success callback.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                       4
+ 04 / TECHNICAL SPECIFICATION
+
+
+ Settlement, gifting and refunds
+ Ledger
+ Record gross, discounts, tax, store/PSP fee, net proceeds, refunds, chargebacks and settlement
+ currency separately. Use integer minor units and explicit FX rates; reconcile provider reports daily. Do not
+ confuse estimated proceeds with cash received.
+
+ Gifting
+ Digital gifts require platform-compliant SKU and entitlement design; validate store review rules before
+ release. Recipient accepts gift once; enforce expiry/refund rules and prevent self-transfer abuse.
+ Physical experience gifts use direct checkout. Defer stored-value gift cards pending legal and provider
+ review.
+
+ Physical bookings
+ Create reservation hold with expiry; verify payment before confirmation; compensate with refund if venue
+ cannot fulfill. Record merchant payable and NASHES commission separately. Use licensed PSP
+ settlement/split capabilities rather than holding customer funds without legal review.
+
+ Refunds
+ Store purchases follow store refund flows; process revocation events. Direct purchases follow
+ documented refund policy and PSP APIs. Handle partial refunds, chargebacks and failed fulfillment; audit
+ every adjustment.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                       5
+ 05 / TECHNICAL SPECIFICATION
+
+
+ Security and administrative controls
+ Security
+ Server-only secrets, TLS, least privilege, signed webhooks, replay protection, RLS, encrypted sensitive
+ records, rate limits, MFA and role-based access. Separate test and production credentials. Never log full
+ payment credentials.
+
+ Admin console
+ Billing overview: gross/net by channel, active subscribers, MRR, churn, renewals, failed payments,
+ refunds, disputes, settlement discrepancies and tax/fee breakdown. Filters by date, storefront, currency
+ and product. Drill down to redacted transaction history.
+
+ Controls
+ Founder-authorized SKU enable/disable, channel routing, refund review, reconciliation retry and
+ entitlement correction with reason and immutable audit trail. Require step-up MFA for sensitive changes.
+ Never silently revoke legitimate purchases.
+
+ Operational alerts
+ Alert on webhook backlog, signature failures, settlement mismatches, duplicate purchases and abnormal
+ refund rates. Queue retries with exponential backoff and dead-letter review.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                    6
+ 06 / TECHNICAL SPECIFICATION
+
+
+ Financial assumptions and rollout
+ Unit economics
+ At $10.99, 15% fee leaves $9.3415; 30% leaves $7.693 before taxes. Apple Small Business eligibility
+ and associated-account threshold must be checked; Google auto-renewing subscriptions generally use
+ 15%. Direct PSP fee is not assumed fixed. Verify Ghana tax and storefront proceeds in provider
+ consoles.
+
+ Delivery sequence
+ 1. SKU registry and entitlement service. 2. Apple/Google sandbox purchases and webhooks. 3. Website
+ PSP checkout and reconciliation. 4. Physical commerce. 5. Gifting after policy validation. 6. Admin
+ analytics and operational drills.
+
+ Acceptance tests
+ Purchase, restore, renewal, grace, cancellation, refund, revocation, pending payment, duplicate
+ webhook, out-of-order event, offline client, account switch, currency mismatch, failed fulfillment and
+ provider outage. Test both stores on real devices.
+
+ Official verification references
+ developer.apple.com/app-store/review/guidelines/ ;
+ developer.apple.com/app-store/small-business-program/ ; developer.apple.com/documentation/storekit ;
+ developer.android.com/google/play/billing ;
+ support.google.com/googleplay/android-developer/answer/112622 ; paystack.com/docs ;
+ developer.flutterwave.com. Current terms and exact fees were not independently rechecked for this
+ document.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                 7
+

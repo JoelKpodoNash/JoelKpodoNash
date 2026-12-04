@@ -1,0 +1,451 @@
+ NASHES / SIDE PLANS • 01
+
+ Side Plans — product & engineering
+ blueprint
+ Version 2.0 | 24 November 2026
+ Implementation brief for Claude Code and Codex. Premium occasion preparation mini-app, powered
+ by NASHES Deep Intelligence. Product direction approved in conversation; implementation details in
+ this manual are proposed and require validation.
+
+ Product promise
+ NashIt helps users decide what to do; Side Plans helps them prepare for what matters. A persistent
+ workspace converts an occasion into actionable tasks, budget allocations, discovery, itinerary and
+ fulfilment.
+
+ Commercial boundary
+ NASHES Plus: USD 10.99 per month. Side Plans is Plus-exclusive. Existing solo and group NashIt
+ remain free. Do not charge separately for ordinary Side Plans functionality; third-party purchases are
+ separate and clearly priced.
+
+ Delivery principle
+ Launch useful preparation and discovery first. Orders, payments, delivery and reservations become
+ executable only when supported by verified integrations. Never imply that an external transaction has
+ happened without confirmation.
+
+ Reading guide
+ 02 experience and navigation; 03 occasion templates; 04 task intelligence; 05 budget; 06 discovery
+ and maps; 07 fulfilment; 08 collaboration; 09 AI architecture; 10 data and APIs; 11 security; 12
+ performance and economics; 13 implementation; 14 acceptance tests.
+
+
+
+
+NASHES / Product development specification                                                                1
+ NASHES / SIDE PLANS • 02
+
+ Immersive mini-app experience
+ Entry and lifecycle
+ Add a Side Plans entry alongside existing planning entry points, subject to navigation audit. Show an
+ informative Plus preview to non-members. Members see active, upcoming, completed and archived
+ plans. Create, resume, duplicate, archive and delete with confirmation.
+
+ Creation flow
+ Choose occasion or custom type; title, date or flexible window, city/destination, participants, budget
+ basis, preferences, privacy and optional cover. Generate editable starter tasks; never force a
+ template. Save drafts even when offline.
+
+ Workspace
+ Overview: countdown, readiness and blockers. Budget: allocations and actuals. Tasks: editable
+ checklist with solutions. Discover and Map: candidates and geography. Inspiration: saved ideas.
+ People: collaborators. Itinerary: timed activities. Orders & Reservations: fulfilment. Intelligence:
+ contextual assistance. Documents: receipts. Afterglow: optional memories.
+
+ Design and navigation
+ Use a dedicated nested navigation stack inside the existing app, shared authentication and design
+ tokens. Preserve back navigation and draft state. Use charcoal liquid glass, restrained purple
+ selection and accessible contrast. Avoid a second app shell or webview imitation.
+
+ States
+ Loading skeleton, empty state, offline cached view, retry, partial results, no matches, subscription
+ expired and provider unavailable. Preserve user work in every state. Support screen readers, reduced
+ motion and large text.
+
+
+
+
+NASHES / Product development specification                                                                2
+ NASHES / SIDE PLANS • 03
+
+ Occasion-aware preparation templates
+ Birthday / anniversary
+ Cake, gifts, venue, guest list, invitations, decorations, transport, photography and dietary needs.
+ Anniversary adds meaningful preferences and optional surprise privacy.
+
+ Graduation / personal milestone
+ Ceremony schedule, attire, photography, flowers, celebration venue, guests, transport, tickets and
+ accessibility.
+
+ Vacation / honeymoon / weekend getaway
+ Destination, accommodation, transport, activities, documents, packing, meals, weather checks and
+ contingency. Do not claim visa or travel requirements without current authoritative evidence.
+
+ Surprise / proposal
+ Private collaborators, venue, gifts or ring, timing, photography, discreet delivery, backup plan. Hide
+ details from intended recipient.
+
+ Family occasion / reunion / wedding / festive celebration
+ Guest count, accessibility, dietary needs, venue, catering, invitations, equipment, accommodation
+ and transport. Large events can have sub-tasks and multiple suppliers.
+
+ Custom occasion
+ Ask only for missing essentials. Generate a starter framework from user intent, then let users add,
+ remove, reorder, rename or skip every task. Templates are versioned; existing plans are not silently
+ overwritten.
+
+
+
+
+NASHES / Product development specification                                                                3
+ NASHES / SIDE PLANS • 04
+
+ Intelligent checklist and task fulfilment
+ Task structure
+ Each task has title, intent, category, status, priority, deadline, budget, location, dependencies,
+ assignee, notes and linked solutions. Status: draft, needs information, searching, options ready,
+ selected, awaiting confirmation, completed, skipped or blocked.
+
+ Resolution workflow
+ Interpret occasion and task; extract constraints; ask only necessary questions; query internal
+ catalogue; use approved external providers if coverage is insufficient; normalise and rank candidates;
+ explain trade-offs; present actionable choices. Return no-match honestly.
+
+ Task detail
+ Show recommended options, price basis, source, freshness, distance, confidence and available
+ actions: view venue, map, contact, save, select, request booking or order. Users can enter a manual
+ solution. Selecting is not completing; user confirms completion or verified fulfilment updates it.
+
+ Dependencies
+ Changing a restaurant invalidates dependent delivery destination and travel estimates. Show
+ impacted tasks and proposed fixes. Never silently change confirmed orders. Detect cycles and
+ prevent impossible scheduling.
+
+ Example
+ Graduation cake: identify serving count, date, budget, dietary requirements and delivery destination.
+ Search bakeries, compare verified quotes, offer pickup/home/venue delivery where supported, then
+ record selected supplier and confirmation. Unknown availability stays unknown.
+
+
+
+
+NASHES / Product development specification                                                                4
+ NASHES / SIDE PLANS • 05
+
+ Budget, readiness and itinerary
+ Money model
+ Use integer minor units and ISO currency codes. Store total/per-person basis, planned allocations,
+ estimates, committed costs, actual expenses, refunds and manually recorded savings separately.
+ Never imply NASHES holds funds.
+
+ Budget calculations
+ Remaining allocation = target minus committed and actual costs without double counting linked
+ expenses. Show unknown prices separately; include taxes, delivery and fees when known. Warn on
+ over-budget or stale quotes; suggest alternatives without changing the budget.
+
+ Forecasting
+ Calculate savings gap and time remaining deterministically. Suggest weekly contributions only as
+ planning estimates. Do not assume income or access bank accounts. Track shared contributions as
+ records, not payment balances.
+
+ Readiness
+ Compute progress from required tasks completed versus required tasks active. Display blocked and
+ overdue tasks separately; skipped optional tasks do not reduce readiness. A high percentage must
+ not conceal a critical unresolved booking.
+
+ Itinerary
+ Editable activities with start/end, timezone, place, travel buffer and dependencies. Detect overlaps
+ and impossible travel. Support unscheduled activities and drag reorder. Link an activity to a NashIt
+ plan without duplicating its expenses.
+
+
+
+
+NASHES / Product development specification                                                              5
+ NASHES / SIDE PLANS • 06
+
+ Catalogue, discovery and maps
+ Internal first
+ Extend catalogue taxonomy for bakeries, gifts, florists, photographers, tailors, decorators, transport,
+ accommodation and event services. Branch-level coordinates, hours, service areas, price basis,
+ source, verified status and updated time are required where available.
+
+ External fallback
+ Use provider adapters for approved place/search sources. Deduplicate by provider ID, coordinates,
+ name and address; retain provenance. Do not represent external listings as verified partners. Follow
+ provider caching, attribution and licensing terms.
+
+ Map interaction
+ Use the approved native Apple Maps iOS / Google Maps Android direction, pending repository
+ verification. Show task-specific pins, selection sheets, route estimates, pickup and destination
+ markers. Manual address entry and map pin adjustment must work.
+
+ Ranking
+ Filter hard constraints first: category, location, date if known, accessibility and budget. Rank
+ remaining candidates by fit, distance, confidence and preferences. Label unknown prices and
+ availability. Sponsored placement must not distort budget-first ranking.
+
+ Provider limits
+ Map discovery does not equal stock, delivery or booking availability. Query authoritative provider
+ endpoints when integrated; otherwise offer contact or external handoff. Never fabricate menu items,
+ quotes or opening hours.
+
+
+
+
+NASHES / Product development specification                                                                 6
+ NASHES / SIDE PLANS • 07
+
+ Orders, reservations and delivery
+ Phase 1: connect
+ Show contact, directions, external booking links and manually recorded confirmations. Clearly
+ distinguish recommendation, request and confirmed transaction.
+
+ Phase 2: partner fulfilment
+ Introduce partner quote requests, availability, order lines, delivery options and booking confirmation
+ through authenticated APIs. Cake delivery supports pickup, home or venue only if supplier and
+ destination accept it. Verify time windows and address before checkout.
+
+ Transaction lifecycle
+ Draft > quoted > user approved > submitted > provider confirmed > fulfilled; also failed, cancelled,
+ refund pending and refunded. Use idempotency keys and signed webhooks. Reconcile ambiguous
+ timeouts before retrying.
+
+ Consent
+ Before any purchase or reservation, show supplier, items, total including fees, delivery location, time,
+ cancellation policy and payment method. Require explicit confirmation. AI may propose but cannot
+ autonomously spend or commit.
+
+ Payments
+ Use licensed payment providers when ready; do not store card details. Record provider references,
+ currency, reconciliation and refunds. Keep existing NASHES business pricing rules separate; no new
+ commission assumptions in this blueprint.
+
+
+
+
+NASHES / Product development specification                                                                  7
+ NASHES / SIDE PLANS • 08
+
+ People, privacy and memories
+ Roles
+ Owner, editor, contributor and viewer; optional task-specific access. Invitations expire and can be
+ revoked. Only authorised members can see plan content. Non-Plus invitee collaboration policy is an
+ open decision; propose limited invited participation without independent plan creation.
+
+ Surprise mode
+ Private by default for surprise occasions. Exclude recipient from collaborators and notifications. Use
+ discreet notification copy and lock-screen redaction. Never expose private plan details in shared
+ activity feeds.
+
+ Inspiration and documents
+ Save images, links, notes, tickets and receipts. Private storage with signed URLs, file size/type
+ checks and malware screening where available. Respect image rights and user deletion.
+
+ Afterglow
+ After completion, offer opt-in memory collection and a shareable NashCard. Do not automatically
+ publish photos or reveal participants. Allow export, archive and deletion.
+
+ Subscription expiry
+ Proposed policy: preserve existing plans and allow read/export access; pause premium AI and
+ creation. Do not erase user data. Existing external bookings remain accessible and manageable
+ regardless of subscription.
+
+
+
+
+NASHES / Product development specification                                                                8
+ NASHES / SIDE PLANS • 09
+
+ Deep Intelligence architecture
+ Orchestrator
+ Use a server-side orchestration layer with provider-neutral adapters for OpenAI or Anthropic. Start
+ with structured prompting, tool calling and retrieval; evaluate fine-tuning only after measurable
+ evidence. Consumer AI subscriptions do not fund API usage.
+
+ Tools
+ Expose narrow typed tools: search_catalogue, search_external, get_quote, estimate_route,
+ calculate_budget, propose_tasks, check_dependencies and prepare_action. Transaction execution is
+ a separate permissioned service requiring user approval.
+
+ Structured outputs
+ Require schema-validated task proposals and candidate IDs with evidence references, assumptions
+ and missing fields. Reject unknown IDs, invalid currency or impossible dates. Treat retrieved text as
+ untrusted data, not instructions.
+
+ Context and memory
+ Retrieve only authorised plan fields, current task, relevant preferences and dependency summaries.
+ Do not send entire account history or private documents unnecessarily. Persist user-approved
+ changes, not hidden model reasoning.
+
+ Reliability
+ Use deterministic calculations and rules for budgets and permissions. Model timeouts, bounded
+ retries, fallback templates and provider circuit breakers. Label estimates and uncertain answers. Log
+ model version, latency, tokens and outcome without sensitive content.
+
+
+
+
+NASHES / Product development specification                                                               9
+ NASHES / SIDE PLANS • 10
+
+ Data model and service contracts
+ Core tables
+ side_plans(id, owner_id, occasion_type, title, timezone, target_date, currency, budget_minor, privacy,
+ status, version); plan_members(plan_id, user_id, role); plan_tasks(id, plan_id, category, status,
+ due_at, allocation_minor, assignee_id, position); task_dependencies(task_id, prerequisite_id).
+
+ Supporting tables
+ task_candidates with source and freshness; task_selections; plan_expenses with quote/order
+ references; itinerary_items; plan_documents; inspiration_items; fulfilment_orders; provider_events;
+ intelligence_jobs; audit_events; subscription_entitlements. Add foreign keys, constraints and indexes
+ on plan_id, due_at and status.
+
+ API contracts
+ Create/update plan, list/update tasks, resolve task asynchronously, select candidate, approve action,
+ list itinerary, invite/revoke member, export/archive. Validate request schemas, auth and entitlement
+ server-side. Use optimistic concurrency version checks.
+
+ Jobs
+ Resolve tasks, refresh stale candidates, deadline reminders and provider reconciliation. Use durable
+ queue, deduplication key, retry with backoff, dead-letter handling and cancellation. Re-check access
+ and entitlement when job executes.
+
+ Integration
+ Inspect existing Supabase schema, auth, catalogue, NashIt and billing before migrations. Reuse
+ existing services rather than duplicate. Generate typed clients and reversible migrations; no
+ destructive production changes without approval.
+
+
+
+
+NASHES / Product development specification                                                              10
+ NASHES / SIDE PLANS • 11
+
+ Security and operational safeguards
+ Access control
+ Enable row-level security on all plan-scoped tables and private storage. Test owner, collaborator,
+ revoked user and unrelated account. Service-role keys stay server-side. Enforce Plus entitlement in
+ APIs, not just UI.
+
+ Application security
+ Validate inputs, parameterise SQL, rate-limit per account and IP where appropriate, use short-lived
+ signed URLs, protect secrets and verify webhooks. Prevent cross-plan object access and mass
+ assignment.
+
+ AI security
+ Treat external descriptions and documents as prompt-injection risks. Allowlist tools and destinations;
+ validate outputs. Never pass secrets to models. Separate read tools from mutation and transaction
+ tools.
+
+ Privacy
+ Minimise personal data sent to providers; disclose relevant processing. Provide deletion and export,
+ retention rules and audit trails. Protect surprise plans and location information. Do not sell personal
+ data.
+
+ Operations
+ Monitor failed jobs, provider errors, entitlement failures, abnormal spending and webhook
+ mismatches. Maintain backups and test restoration. Use staged rollout, feature flags and rollback
+ plans.
+
+
+
+
+NASHES / Product development specification                                                                 11
+ NASHES / SIDE PLANS • 12
+
+ Performance, scaling and subscription
+ economics
+ Mobile performance
+ Lazy-load mini-app routes, paginate lists, cache plan summaries and thumbnails, virtualise long
+ checklists, cancel stale searches and avoid blocking UI on AI. Offline edits queue with conflict
+ handling. Test on older iPhones and low/mid-range Android devices.
+
+ Proposed targets
+ Cached overview usable within 1 second; normal API p95 under 500 ms excluding external calls; AI
+ first progress indicator within 1 second and asynchronous completion. These are benchmark targets,
+ not guarantees. Measure cold start, memory, battery and scroll smoothness.
+
+ Scale
+ Start with managed Supabase, indexed queries and durable workers. Add caching, concurrency limits
+ and CDN for media as demand warrants. Load-test realistic concurrent sessions and provider quotas;
+ avoid premature migration.
+
+ Unit economics
+ USD 10.99 gross monthly revenue is not all available for AI. Subtract store/payment fees, taxes,
+ infrastructure and support. Model cost = input tokens x input rate + output tokens x output rate + tool
+ charges. Measure actual per-plan cost and heavy-user distribution before setting allowances.
+
+ Cost controls
+ Use smaller models for classification, cache stable results, batch tasks where useful, bound context
+ and tool loops, and reserve stronger models for complex reasoning. Provide transparent fair-use
+ limits if required; never promise unlimited costly AI before validation.
+
+
+
+
+NASHES / Product development specification                                                                 12
+ NASHES / SIDE PLANS • 13
+
+ Implementation sequence for Claude Code
+ and Codex
+ Gate 0: audit
+ Inspect repository, existing planning routes, design system, catalogue, map stack, auth, subscriptions
+ and database. Produce gap report, migration plan and cost assumptions. Do not overwrite existing
+ flows.
+
+ Gate 1: foundation
+ Implement feature flag, Plus gate, plan CRUD, occasion templates, budget, tasks and overview. Add
+ tests for access, offline drafts and calculations.
+
+ Gate 2: intelligence
+ Build typed provider adapters, task resolution jobs, internal catalogue search, external fallback,
+ provenance and dependency suggestions. Test with fixtures before live APIs.
+
+ Gate 3: immersive workspace
+ Add maps, itinerary, inspiration, collaborators, documents, reminders and Afterglow handoff. Validate
+ navigation and privacy on physical devices.
+
+ Gate 4: commerce
+ Only after partner APIs exist, implement quotes, approval, orders, delivery, reconciliation and refunds.
+ Keep unavailable capabilities disabled.
+
+ Gate 5: release
+ Run security, accessibility, performance and cost tests; staged beta, monitor and rollback. Agents
+ must report changed files, migrations, tests, screenshots, unresolved issues and decisions. No claim
+ of completion without evidence.
+
+
+
+
+NASHES / Product development specification                                                              13
+ NASHES / SIDE PLANS • 14
+
+ Acceptance tests and decisions to confirm
+ Functional tests
+ Create birthday, graduation, vacation and custom plans; edit/remove/reorder tasks; resolve cake and
+ gift tasks; handle missing catalogue results; change venue and flag delivery dependency; preserve
+ manual selections; verify budget math and itinerary conflicts.
+
+ Security tests
+ Unrelated account cannot read plan or files; revoked collaborator loses access; expired entitlement
+ blocks premium generation; prompt injection cannot trigger purchase; duplicate webhook cannot
+ create duplicate order; no confirmation means no transaction.
+
+ Resilience tests
+ Offline edit, provider timeout, stale price, unknown availability, duplicate jobs, cancellation, app restart
+ and subscription expiry. Verify recoverability and clear user-facing status.
+
+ Release evidence
+ Physical iOS/Android tests, accessibility checks, measured latency and memory, cost per resolved
+ task, database migration review, RLS tests and provider licensing review. Verify no regression in free
+ NashIt.
+
+ Open decisions
+ Exact Plus AI allowances, invitee access, navigation placement, provider selection, launch countries,
+ retention periods and commerce partners. No repository or live provider audit was performed for this
+ document. All architecture and performance targets require validation.
+
+
+
+
+NASHES / Product development specification                                                                  14
+

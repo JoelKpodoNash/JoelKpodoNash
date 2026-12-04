@@ -1,0 +1,134 @@
+ NASHES On-Demand
+ Approved commercial scope
+
+ Two categories only
+ Exclusive Digital Collectibles and NASHES Gifting. Both free and Plus users may purchase
+ voluntarily. Minimum purchase GHS 20; no fixed maximum. No recurring On-Demand charges.
+
+ Excluded categories
+ AI credits, premium digital experiences, curated experience packages, physical merchandise and
+ premium event/group management are rejected. No artificial paywalls or double charging for
+ Plus features.
+
+ Ownership
+ Purchased digital collectibles are permanently unlocked on the purchasing or receiving account,
+ subject to legitimate refunds or fraud reversals. This is an account entitlement, not a promise of
+ transferable intellectual property or resale rights.
+
+ Pricing
+ Individual prices remain unapproved. Use a configurable SKU catalogue and clearly display final
+ price, currency and applicable taxes before confirmation.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                          1
+ 01 / Exclusive Digital Collectibles
+ Exclusive Nashlings
+ Distinct limited-edition characters beyond the 100 free base identities and subscription
+ catalogue. Preview before purchase; equip in Studio and supported profile surfaces.
+
+ Outfits and accessories
+ Separately designated collectible clothing, shoes, jewellery, headwear and other compatible
+ assets. Do not resell ordinary Plus items as required add-ons.
+
+ Animations and decorations
+ Exclusive character animations, profile frames, backgrounds and signature decorations; preview
+ performance and compatibility before checkout.
+
+ Special editions
+ Collectible NashCards, seasonal releases and designer or brand collaborations. Show edition
+ availability and rights clearly; do not imply scarcity unless enforced.
+
+ Value
+ Permanent optional self-expression. No competitive advantage, core planning restriction or
+ required purchase.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                      2
+ 02 / NASHES Gifting
+ Digital gifts
+ Send exclusive Nashlings, outfits, accessories and designated animated NashCards to another
+ user. Include a personalised message and optional scheduled delivery.
+
+ Gift Plus
+ Purchase a defined subscription duration for another account, subject to store policy and
+ supported gifting mechanisms. Recipient is not automatically enrolled in a paid renewal.
+
+ Gift cards and real-world gifts
+ Dining, entertainment and hotel experiences or gift cards may be offered when verified
+ merchants, redemption and payment rules support them. Do not launch stored-value products
+ without legal and provider review.
+
+ Delivery and acceptance
+ Proposed flow: choose gift, select recipient, preview message, confirm price, pay, then deliver or
+ schedule. Recipient accepts or receives entitlement according to validated rules; handle blocked
+ recipients, failed delivery and duplicate grants.
+
+ Value
+ Lets users celebrate others without requiring the recipient to subscribe or pay. Ordinary
+ messages and Plus-included invitations remain available.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                          3
+ 03 / Checkout and entitlement
+ architecture
+ Digital versus physical
+ Digital in-app purchases use Apple StoreKit or Google Play Billing where required. Eligible web
+ checkout uses Paystack, or Stripe if supported. Physical merchant services use permitted
+ external payments. No Hubtel.
+
+ Server authority
+ Proposed entities: SKU, price, order, payment event, entitlement, gift, delivery job and refund
+ record. Verify receipts and signed webhooks, deduplicate events and grant only after confirmed
+ payment.
+
+ Permanent entitlement
+ Keep purchased and gifted rights separate from subscription access and seasonal grants.
+ Restore on account sign-in and supported store restore; retain after Plus expiry. Revoke only for
+ legitimate refund, chargeback or fraud under disclosed policy.
+
+ Safety
+ Prevent self-gifting abuse, recipient enumeration, duplicate delivery and payment replay.
+ Minimise recipient data; restrict admin actions with MFA, audit logs and role checks.
+
+ Operations
+ Track gross sales, taxes, fees, refunds, net proceeds, gift delivery and outstanding liabilities.
+ Reconcile provider settlements; never store raw payment credentials.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                         4
+ 04 / Delivery and acceptance criteria
+ Phase 1
+ Build SKU registry, preview and permanent entitlements. Integrate store sandbox purchases and
+ restore; test free and Plus accounts.
+
+ Phase 2
+ Enable digital gifting after platform-policy validation. Add recipient selection, scheduling,
+ notifications, cancellation/refund handling and audit trails.
+
+ Phase 3
+ Evaluate Plus gifting, merchant gift cards and real-world gifts only after provider, legal and
+ redemption readiness.
+
+ Acceptance tests
+ Successful, pending, failed and duplicate payments; refund and chargeback; expired Plus with
+ purchased assets; account switch; recipient blocked or missing; scheduled delivery retries; store
+ restore; currency mismatch; accessibility and low-bandwidth operation.
+
+ Open decisions
+ Final SKU prices, catalogue sizes, gift acceptance and refund policy, merchant contracts, tax
+ treatment and country-specific store rules remain pending. No production implementation is
+ claimed.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                         5
+

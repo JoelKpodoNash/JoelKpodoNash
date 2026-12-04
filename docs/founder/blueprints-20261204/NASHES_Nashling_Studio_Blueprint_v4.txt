@@ -1,0 +1,911 @@
+ Nashling Studio / V4
+ NASHES • Product and engineering specification • November 2026
+
+ Purpose
+ Replace the existing Nashling Selector with a complete interactive 3D studio. Preserve the original
+ 100 identities, their head references, expressions and full bodies. Free and Plus members share the
+ studio; Plus costs USD 10.99/month and adds exclusive characters and assets. Core identity and basic
+ editing remain free.
+
+ Decision status
+ Confirmed: 100 base characters, additional premium characters, separate male and female
+ catalogues based on account category, premium clothing, reusable animation, persistent seasonal
+ collections. Proposed: exact catalogue counts, body presets, launch scope, renderer and entitlement
+ expiry behavior. Do not treat proposals as approved production commitments.
+
+ Reading guide
+ 01–05: catalogue, body and face, wardrobe, Studio UX and access. 06 onward: revised technical
+ blueprint covering Blender, animation, runtime integration, security, delivery and agent handoff.
+
+ Production constraint
+ The founder is a solo developer. Build a small vertical slice before scaling. No existing code or source
+ artwork has been audited in this revision. The prior PDF was used as the technical baseline.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                               1
+ 01 / Foundation catalogue
+ Category                                      Male             Female           Total
+
+ Base Nashlings                                50               50               100
+
+ Body types                                    8                8                16
+
+ Skin tones                                    24               24               48
+
+ Hairstyles                                    60               80               140
+
+ Hair colours                                  30               30               60
+
+ Eyebrow styles                                15               15               30
+
+ Eye styles                                    20               20               40
+
+ Eye colours                                   16               16               32
+
+ Nose styles                                   15               15               30
+
+ Lip styles                                    15               20               35
+
+ Facial hair                                   30               0                30
+
+ Makeup styles                                 0                30               30
+
+ Tops                                          60               70               130
+
+ Bottoms                                       40               50               90
+
+ Complete outfits                              40               60               100
+
+ Outerwear                                     25               30               55
+
+ Footwear                                      50               60               110
+
+ Headwear                                      30               30               60
+
+ Eyewear                                       25               25               50
+
+ Earrings                                      20               40               60
+
+ Necklaces                                     25               35               60
+
+ Watches                                       25               25               50
+
+ Bracelets                                     20               30               50
+
+ Rings                                         20               25               45
+
+ Bags                                          20               40               60
+
+ Other accessories                             30               40               70
+
+ TOTAL                                         713              868              1581
+
+ Counts are catalogue entries, not unique meshes. Shared palettes and geometry may be reused.
+ 50/50 base split is provisional pending audit; premium characters are additional.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                   2
+ 02 / Body, face and hair
+ Body presets
+ Male: slim, lean athletic, average, muscular, broad-built, stocky, plus-size, heavy-built. Female: slim,
+ lean athletic, average, athletic muscular, curvy, fuller curvy, plus-size, broad-built. Use neutral
+ naming and free access for all body and skin options. Optional bounded height, torso, shoulder and
+ limb morphs must preserve garment fit and animation.
+
+ Skin and face
+ 24 skin tones per catalogue: six depth bands with four undertone variations each; validate on
+ diverse lighting and avoid ranking by attractiveness. 16 eye colours include natural and stylised
+ options. Face controls include jaw, cheek, ears, freckles, beauty marks and optional scars as future
+ additions; preserve character identity by offering reset-to-original.
+
+ Hair inventory
+ Male 60: 12 fades/short cuts, 10 curls/coils, 10 locs/twists, 8 braids/cornrows, 8 medium cuts, 8 long
+ styles, 4 shaved/bald variants. Female 80: 12 short cuts, 12 curls/coils, 16 braids/cornrows, 12
+ locs/twists, 12 natural updos, 12 long/straight/wavy styles, 4 shaved/bald variants. Include Ghanaian
+ and wider African styles. Hair colour palette: 18 natural, 12 creative; support tint masks rather than
+ duplicate meshes.
+
+ Facial details
+ Male facial hair: moustaches, goatees, stubble, short and full beards. Female makeup: lip, eye,
+ cheek and full-look presets. Both: brows, eye shapes, nose and lips. Additional optional details (nails,
+ freckles, piercings, face paint) are expansion items outside the counted foundation.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                               3
+ 03 / Wardrobe and wearables
+ Category                Male / Female       Design coverage
+
+ Tops                    60 / 70             Tees, shirts, polos, blouses, knitwear
+
+ Bottoms                 40 / 50             Jeans, trousers, shorts, skirts
+
+ Full outfits            40 / 60             Suits, dresses, traditional, sports
+
+ Outerwear               25 / 30             Jackets, coats, hoodies
+
+ Footwear                50 / 60             Sneakers, sandals, boots, formal
+
+ Headwear                30 / 30             Caps, hats, headwraps
+
+ Other accessories       30 / 40             Belts, scarves, ties, pins, hair clips
+
+
+ Design language
+ Build everyday, smart casual, formal, streetwear, sports, traditional Ghanaian/African, vacation and
+ occasion collections. Separate male and female catalogue entries even when a mesh or material is
+ reusable. Use original designs or properly licensed assets; do not copy trademarked fashion.
+
+ Slot rules
+ Top, bottom, full outfit, outerwear, shoes, hair, headwear, glasses, left/right ear, neck, wrist, fingers,
+ bag and accessory slots. Full outfits replace conflicting tops/bottoms; hats may hide or swap hair;
+ long sleeves may occlude watches; shoes may require trouser variants. Define layering and collision
+ rules in asset metadata.
+
+ Premium allocation proposal
+ Keep all 100 base characters, body types and skin tones free. For style categories target roughly
+ 60% free / 40% Plus, rounded per category after quality review. Premium characters are additional:
+ pilot 5 male + 5 female, subject to founder approval. Do not count premium characters within the
+ 100.
+
+ Launch slice
+ Per catalogue: 2 body presets, all 24 skin swatches, 8 hair styles, 10 tops, 6 bottoms, 4 full outfits, 3
+ outerwear, 6 shoes and 12 accessories. Begin with two pilot characters per category; release
+ remaining base characters in approved batches. Full inventory is a long-term target.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                                 4
+ 04 / Studio experience
+ Replace, do not duplicate
+ Audit the existing selector route and entry points. Preserve onboarding selection, current saved
+ avatar IDs and profile editing. Route existing entry points to Studio; provide quick selection mode for
+ onboarding and full editing mode for returning users. Migration must not reset existing appearances.
+
+ Layout and interaction
+ Use NASHES dark charcoal glass styling, restrained accent selection, a large 3D viewport, category
+ rail and scrollable asset grid. Drag to rotate, pinch to zoom, tap to preview, reset camera, switch
+ head/full-body view. Focus camera on the edited region. Provide undo/redo, reset category, reset
+ character, save and cancel; warn before discarding unsaved edits.
+
+ Studio navigation
+ Character > Body > Skin > Face > Hair > Wardrobe > Accessories > Animation > Collections. Show
+ equipped items, owned items, free items and Plus items. Search/filter by style and collection.
+ Preview locked items locally without allowing them to be equipped outside Studio. No disruptive
+ paywall on entry.
+
+ Account catalogue
+ Use the existing account category as authoritative eligibility for male/female characters and
+ customization. Enforce on server and client; never infer category from name or photo. Audit
+ handling of missing or unsupported account values; provide a safe selection fallback or support
+ route pending founder decision. Do not change account identity fields as part of Studio.
+
+ Save flow
+ Save validated appearance manifest, generate portrait and optional full-body thumbnail, update
+ existing identity surfaces, invalidate stale caches and sync across devices. Retain real profile photo
+ choice. If rendering fails, retain previous portrait and retry.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                              5
+ 05 / Membership and collections
+ Free and Plus
+ Both tiers use the same Studio and core identity. Plus unlocks additional characters, exclusive
+ outfits, hairstyles, footwear, accessories, signature animations and collections. Preview is free;
+ entitlement checks happen at save and asset delivery. Recipients can see shared premium
+ appearances without subscribing.
+
+ Seasonal collection lifecycle
+ Draft > scheduled > available > retired. Example: Ghana Independence, Christmas, Valentine and
+ vacation collections. Retiring a collection stops new claims, not access to permanently granted
+ items. Store collection metadata and grants separately.
+
+ Expiry and ownership (proposal)
+ Distinguish free, subscription access, permanent seasonal grant and future one-time purchase.
+ Subscription-only items become inactive on expiry; retain saved look and restore on resubscription.
+ Offer a compatible free fallback and explain it before expiry. Permanent grants survive expiry only
+ when explicitly designated. Founder must approve exact rules before billing implementation.
+
+ Asset administration
+ Admin workflow: upload source and runtime asset, assign catalogue and slot, set compatible body
+ families, access tier, collection and release dates, validate thumbnails and clipping, approve,
+ publish, retire or roll back. Never delete assets still referenced by saved appearances. Track version,
+ creator, license and validation report.
+
+ Premium production
+ Create premium characters with distinct silhouettes and signature expressions, not just recolours.
+ Release cadence and exact premium inventory remain open. Measure creation cost, storage and
+ retention before committing to recurring drops.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                              6
+ 06 / Character production in Blender
+ Inventory before generation
+ Create a manifest for all 100 Nashlings: stable ID, reference head, expressions, full-body art,
+ proportions, palette, silhouette, clothing, source and usage rights. Identify body families and
+ non-humanoid exceptions. Do not overwrite the existing artwork.
+
+ Pilot character
+ Choose one representative character and one contrasting body type. Use front, side and back
+ references in a neutral A-pose or T-pose. If references are only images, create or reconstruct a true
+ mesh. Meshy or Tripo may accelerate drafts; verify licensing, likeness, geometry and consistency
+ before adoption.
+
+ Production workflow
+ Import references into Blender; model or clean the generated mesh; retopologise around shoulders,
+ elbows, hips, knees, mouth and eyes; unwrap UVs; create materials; separate removable garments
+ and accessories; apply transforms; rig and skin; test deformations; export and validate.
+
+ Shared standard
+ Use metres, consistent scale and origin, a documented forward direction, neutral pose, canonical
+ bone names and material conventions. Keep editable .blend masters and source textures. Export
+ runtime GLB files with versioned names. Validate coordinate conversion and animation playback in
+ the chosen mobile renderer.
+
+ Quality gate
+ Compare front, side and three-quarter views with the reference. Check silhouette, expression
+ likeness, seams, normals, UVs, eye alignment and skin weights. Approve the pilot before batch
+ conversion. AI-generated geometry is not assumed to be production-ready.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                            7
+ 07 / Reusable body and facial
+ animation
+ Body skeleton
+ Define a canonical humanoid rig: root, pelvis, spine, neck, head, clavicles, arms, hands, legs and
+ feet. Add fingers where necessary. Use Blender Rigify or compatible rigging tools for authoring;
+ export only the deform skeleton. Standardise rest poses and bone mapping.
+
+ Retargeting
+ Create animation clips once and retarget them to compatible characters. Mixamo can supply initial
+ humanoid motion; Cascadeur or Blender can refine stylised movement. Bake constraints to deform
+ bones. Check feet, hands, joint limits and proportions on each body family. Different rigs may need
+ adapted clips.
+
+ Facial animation
+ Use shape keys for blink, smile, frown, surprise, brow raise, mouth open and other expressions.
+ Standardise names and ranges. Build a small expression set first; expand toward ARKit-compatible
+ facial coefficients only if camera tracking is approved. A compatible face mesh is required.
+
+ Starter clip library
+ Idle breathing, blink, wave, nod, laugh, happy jump, clap, dance, thinking, sad, surprised and
+ goodbye. Each clip has an ID, duration, loop flag, compatible rig family and transition rules. Keep
+ gestures short; avoid exaggerated motion in functional screens.
+
+ Playback controller
+ States: idle, gesture, expression, transition, paused. Blend body clips where supported; layer facial
+ expressions independently. Return to idle after one-shot gestures. Cancel or pause when the screen
+ loses focus. Do not queue unlimited reactions.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                            8
+ 08 / Customisation and seasonal
+ wardrobe
+ Modular assets
+ Separate body, hair, top, bottom, full outfit, footwear, headwear, eyewear and handheld props.
+ Skinned clothing shares the character rig; rigid accessories attach to named sockets. Use
+ body-family compatibility metadata rather than assuming one garment fits every character.
+
+ Clipping and fit
+ Weight garments to the same deform skeleton. Test extreme poses and sitting, dancing and
+ walking. Hide covered body regions where appropriate; use mutually exclusive slots for conflicting
+ items. Provide fitted variants for different proportions. Avoid runtime cloth simulation initially.
+
+ Nashling Studio
+ Offer rotate, zoom, reset view, outfit preview, expression and animation preview, owned collection
+ and save/cancel. Preview changes locally; persist only on save. Generate a fresh static portrait from
+ the saved appearance, with a fallback to the existing portrait if rendering fails.
+
+ Seasonal collections
+ Release themed outfits, accessories, animations, profile effects and NashCards. A season controls
+ discovery and acquisition, not automatic deletion. Record acquired items permanently in the
+ collection. Subscription expiry and purchased versus subscription-unlocked usage rights must be
+ explicitly defined before billing.
+
+ Asset workflow
+ Design garments in Blender, assign stable IDs, export GLB and thumbnails, validate compatibility,
+ publish to staging, approve, then release. Store source files separately from public runtime assets.
+ Maintain a rollback version and never silently replace an owned design.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                            9
+ 09 / Mobile integration architecture
+ Rendering strategy
+ Use a hybrid system: static portraits for lists and navigation; pre-rendered short animations for
+ common reactions; interactive 3D only in focused views such as Studio and profiles. Do not mount a
+ 3D renderer for every avatar.
+
+ Technology evaluation
+ NASHES uses an Expo/React Native workflow. Prototype a compatible Three.js / React Three Fiber
+ native renderer with Expo GL, or evaluate a native renderer if necessary. Verify actual package
+ versions, GLB skinning, morph targets, texture support, device compatibility and development-build
+ requirements. Do not assume Expo Go supports every native dependency.
+
+ Asset delivery
+ Publish immutable versioned GLB, textures, thumbnails and animation previews through object
+ storage/CDN. Fetch a small manifest first, load only selected characters and assets, cache locally
+ with size limits and eviction. Use a static fallback during downloads, errors and offline operation.
+
+ Application modules
+ NashlingAvatar: portrait and fallback. NashlingPlayer: bounded animation playback. NashlingViewer:
+ interactive scene and camera. NashlingStudio: wardrobe editor. AssetRegistry: manifest,
+ compatibility and cache. EntitlementService: access decisions. EventAdapter: maps application
+ events to approved clips.
+
+ Integration boundary
+ Keep character state independent of chat, planning, maps and calls. Existing features publish
+ semantic events; the avatar layer consumes them without controlling the business transaction. A
+ failed animation must never block a plan, message or call.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                           10
+ 10 / Where Nashlings live in NASHES
+ Profiles and identity
+ Static portrait in inbox, group members, search and navigation. In a full profile, optionally show an
+ interactive full-body Nashling with idle motion, tap-to-wave and signature gesture. Respect users
+ who choose a real profile photo instead.
+
+ Chat and stickers
+ Provide a sticker picker for expressions and gestures. Send a versioned sticker reference with a
+ static preview and supported animated media. Recipients can view premium stickers without
+ subscribing. Shared friend stickers are a later feature with appropriate consent and appearance
+ controls.
+
+ Group planning and progression
+ On successful acceptance, show a brief celebration from the accepting member. When all required
+ members confirm, optionally show a group celebration. Use actual confirmed state, not speculative
+ animation. Never replay every time a screen refreshes.
+
+ Voice and video calls
+ Use a lightweight animated portrait on incoming calls. Optional speaking reactions during voice calls
+ may use local audio activity, not inferred emotions. Real-time facial tracking or avatar video
+ replacement is a separate later project.
+
+ NashCards and Afterglow
+ Add character poses and animated invitations to premium templates. Export shareable media with a
+ static fallback. For milestones, completed outings and memories, offer optional short celebrations
+ without interrupting the core flow.
+
+ Group maps
+ During an active outing, use static or lightweight Nashling markers for consenting members. Arrival
+ gestures may appear after confirmed arrival. Never infer or disclose location without permission.
+ Live 3D map characters are deferred.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                            11
+ 11 / Interaction and motion rules
+ Event mapping
+ profile.opened -> idle; avatar.tapped -> wave; plan.accepted -> happy jump; group.confirmed ->
+ clap; plan.completed -> celebration; call.incoming -> greeting. These are proposed semantic event
+ names, not existing code contracts.
+
+ Motion hierarchy
+ Everyday identity stays still. Focused screens may have subtle idle movement. Meaningful events
+ trigger short one-shot gestures. Explicit user actions can preview longer dances. No automatic
+ sound or repeated full-screen celebrations.
+
+ Accessibility
+ Respect reduced-motion settings and provide a dedicated animation preference. Offer static
+ equivalents for all actions, readable status text and accessible controls. Pause off-screen animation
+ and avoid flashing effects.
+
+ Profile decoration
+ Animated backgrounds, frames and decorative particles are independent assets, not baked into the
+ 3D character. Render them with lightweight native animation, Rive or Lottie where compatible. Keep
+ profile information legible and preserve the dark NASHES design language.
+
+ Failure behaviour
+ If a clip is unavailable, show the portrait or neutral pose. If a wardrobe item is incompatible, explain
+ before saving. If a user changes character, retain owned assets and offer compatible items only.
+ Never discard a collection due to an asset download error.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                            12
+ 12 / Data, ownership and premium
+ access
+ Proposed records
+ characters: id, rig_family, version, model_uri, portrait_uri, status. assets: id, slot,
+ compatible_families, version, uri, thumbnail, access_type, collection_id. clips: id, rig_family, uri,
+ duration, loop. collections: id, start_at, end_at, status.
+
+ User state
+ user_nashling: user_id, character_id, appearance_version, equipped_asset_ids, signature_clip_id,
+ portrait_uri. user_asset_grants: user_id, asset_id, source, granted_at, usage_policy. Store
+ entitlement state separately from ownership history.
+
+ Access policy
+ Free users keep core planning, ordinary identity and basic customisation. Plus unlocks advanced
+ personalisation, exclusive assets and additional animations. Use the proposed split in section 03;
+ final allocation requires approval. Verify subscription and grant status server-side; do not trust client
+ flags. Do not require recipients to subscribe to see shared media.
+
+ Persistence and concurrency
+ Validate slot and compatibility rules on save. Use version checks to prevent overwriting newer edits
+ from another device. Preserve old appearance versions where needed for shared cards or stickers.
+ Use stable asset IDs and migrations for catalogue changes.
+
+ Privacy and rights
+ Store only required appearance metadata. Camera tracking should be optional, permission-based
+ and processed locally where feasible. Avoid retaining raw face video. Confirm rights for all
+ generated, purchased and third-party assets before commercial release.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                            13
+ 13 / Performance, reliability and
+ security
+ Initial engineering targets
+ Proposed pilot targets, not measured results: one active interactive scene, 30 fps minimum on
+ target test devices where feasible, 60 fps aspirational, initial character payload around 2–5 MB
+ compressed, texture sizes typically 512–1024 px. Adjust after profiling visual quality and memory.
+
+ Optimisation
+ Use low-poly meshes, texture atlases, shared materials, level-of-detail variants if useful and
+ supported compression. Benchmark Draco or Meshopt geometry and KTX2 textures only after
+ verifying decoder support. Reuse cached resources and dispose of GPU objects when scenes close.
+
+ Lifecycle
+ Pause when backgrounded, hidden, low-power or reduced-motion mode applies. Avoid preloading all
+ 100 models. Use bounded download concurrency, cache quotas and retry backoff. Monitor frame
+ time, memory, startup latency, crashes and data consumption.
+
+ Security
+ Restrict asset uploads to authorised staff; validate MIME, size, GLB structure and references; reject
+ untrusted external URIs and malformed content. Apply access policies to private user data and
+ grants. Use signed URLs where appropriate, server-side validation and rate limits. No client-side
+ secrets.
+
+ Operational cost
+ Measure storage, CDN egress, rendering workload and asset-production time before promising
+ unlimited releases. Prefer on-device rendering and reusable assets; pre-render popular sticker
+ variants where economical. Do not create every possible outfit-animation combination in advance.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                            14
+ 14 / Phased delivery and acceptance
+ tests
+ Phase 0 - audit
+ Inspect existing artwork, repository, Expo version, avatar components, profile/chat/planning flows
+ and storage policies. Record current behaviour and obtain approval for the proposed architecture.
+ No destructive changes.
+
+ Phase 1 - proof of concept
+ Produce one rigged character, five compatible outfits and ten reusable clips. Demonstrate facial
+ expressions, wardrobe switching, portrait export and mobile playback. Test on iPhone 11 Pro and a
+ representative lower-end Android device.
+
+ Phase 2 - vertical slice
+ Integrate Studio, interactive profile, static identity and one chat sticker plus one plan celebration.
+ Add persistence, cache, reduced-motion handling and server-validated grants. Test offline,
+ backgrounding, errors and subscription changes.
+
+ Phase 3 - catalogue rollout
+ Validate a contrasting body family; establish batch export scripts and QA checklist. Convert
+ remaining characters in batches, not all at once. Publish only approved assets. Add seasonal
+ collections and premium NashCards.
+
+ Phase 4 - expansion
+ Add group celebrations, incoming-call gestures, shared stickers and optional map presence.
+ Evaluate facial tracking separately. Each feature requires a measured performance and privacy
+ review.
+
+ Release gate
+ Verify appearance consistency, animation retargeting, no major clipping, persistence across
+ devices, entitlement enforcement, recipient playback, offline fallback, reduced motion, no
+ regression in core flows and acceptable memory/frame time. Report actual measurements and
+ unresolved defects.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                             15
+ 15 / Handoff instructions for Claude
+ and Codex
+ Copy-ready implementation brief
+ Use this specification as the proposed Nashlings product and technical direction. First audit the
+ existing NASHES repository and character assets. Identify the current avatar implementation, mobile
+ runtime, backend schema, storage and relevant screens. Do not assume any proposed module or
+ table already exists.
+
+ Claude responsibilities
+ Develop the asset standard, rig and wardrobe conventions, visual interaction specification, Blender
+ production checklist and architecture alternatives. Review the pilot for identity consistency,
+ usability, motion quality and maintainability. Identify unresolved product decisions.
+
+ Codex responsibilities
+ Inspect the codebase and produce a scoped implementation plan. Build the smallest renderer proof
+ of concept, then the vertical slice after approval. Add typed contracts, migrations where necessary,
+ access policies, tests and documentation. Preserve existing behaviour and avoid unrelated
+ refactors.
+
+ Blender workflow automation
+ Create repeatable export and validation scripts for naming, transforms, skeleton compatibility,
+ shape keys, textures and clip metadata. Keep source masters and generated runtime assets
+ separate. Produce a manifest and validation report per batch.
+
+ Required outputs before expansion
+ Repository audit; asset inventory; architecture decision record; pilot .blend and GLB assets;
+ compatibility manifest; mobile demo; test and profiling report; estimated ongoing costs; phased
+ backlog. Stop for founder approval before mass conversion or billing changes.
+
+ Open decisions and limitations
+ Existing 100 source assets and repository were not inspected for this document. Renderer choice,
+ rig families, asset budgets, final free/premium allocation, post-expiry rights and advanced feature
+ timing are proposals requiring validation. No code, Blender models or animations have been created
+ by this specification.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                           16
+ 16 / Studio implementation gates
+ Data contracts
+ Extend character and asset records with account_catalogue, body_family, slot, layer,
+ morph_support, conflicts, material_variants, thumbnail, entitlement and version. Appearance stores
+ character ID, body preset, bounded morph values, palette IDs, equipped slot IDs and animation ID.
+ Use server-side validation and versioned migrations.
+
+ Blender compatibility matrix
+ Test every garment against supported body presets in neutral, seated, walking, dancing and
+ raised-arm poses. Use shared topology and transfer weights where possible; create corrective shape
+ keys or family-specific meshes where necessary. Export GLB with baked clips and morph targets;
+ verify runtime support before committing.
+
+ Acceptance tests
+ Existing selector links work; legacy avatars survive migration; correct catalogue appears;
+ cross-catalogue or locked equip requests fail server-side; free users can preview premium; body
+ changes retain compatible clothing; incompatible items prompt replacement; save survives restart
+ and cross-device sync; seasonal grants survive retirement; expiry fallback works; static identity
+ updates across chat and groups; offline and reduced-motion modes remain usable.
+
+ Agent instructions
+ Claude: audit assets, define body families, palette and garment standards, design Studio flows and
+ review visual quality. Codex: audit repo, prototype renderer and selector migration, implement
+ contracts and tests, profile devices. Both: present evidence and obtain founder approval before bulk
+ asset generation, schema changes or billing. No code or assets are delivered by this PDF.
+
+
+
+
+NASHES / NASHLING STUDIO / V2                                                                        17
+ 17 / Production manual / V3
+ Implementation supplement to the complete V2 specification
+
+
+ Scope and authority
+ This consolidated edition preserves the 17-page V2 product specification and adds operational production
+ instructions. Where technical targets differ, the V3 supplement governs. Apple Memoji is a quality
+ benchmark, not a promise of parity or a claim that Apple uses our proposed stack. All budgets below are
+ provisional until measured.
+
+ Delivery sequence
+ Audit existing selector and 100 source identities; establish two compatible body families; create a small
+ Blender asset pack; prove rendering on physical iOS and Android devices; integrate wardrobe and
+ persistence; validate performance; then expand in batches. Do not generate the entire catalogue before
+ the pilot passes.
+
+ Definition of success
+ A user opens the existing selector entry point, sees a responsive 3D character, rotates and zooms,
+ changes body and clothing, previews animation, saves, and sees an updated static identity throughout the
+ app. Free and Plus use the same studio. Server validates catalogue, compatibility and entitlement.
+
+ Ownership
+ Founder approves visual standards and release gates. Claude and Codex may both write Blender Python
+ and application code; assign one owner per change and require review by the other. No billing, destructive
+ migration or bulk asset production without approval.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                          18
+ 18 / Asset sourcing and intellectual
+ property
+ Build an original NASHES wardrobe
+
+
+ Recommended route
+ Create original garment concepts using sketches or AI-generated front/back references. Model final
+ meshes in Blender against the actual Nashling body. Use AI 3D generation only as an optional starting
+ point; clean topology, UVs, weights and silhouettes before acceptance. AI does not reliably deliver
+ production-ready skinned clothing.
+
+ Where to obtain assets
+ Blender (blender.org) is the primary authoring tool. Meshy (meshy.ai) and Tripo (tripo3d.ai) are optional
+ image-to-3D experiments. Fab (fab.com), CGTrader (cgtrader.com), Sketchfab (sketchfab.com) and
+ BlenderKit (blenderkit.com) are discovery sources for prototypes or licensed meshes. Poly Haven
+ (polyhaven.com) offers CC0 materials and textures. Marvelous Designer (marvelousdesigner.com) is an
+ optional garment-pattern tool, not a requirement.
+
+ Rights gate
+ Review the specific asset and subscription terms before use: commercial rights, redistribution in an app,
+ derivative rights, attribution and AI restrictions. A marketplace license may prohibit distributing extractable
+ source models; do not assume a GLB download is permitted. Record source URL, author, license version,
+ receipt and modifications. Avoid unlicensed fashion logos and copied designs.
+
+ Cost control
+ Start with Blender and original concepts. Do not subscribe to additional tools until a measured pilot shows
+ time savings. Build reusable garment templates, palettes and material libraries; use recolours as variants,
+ not as falsely advertised unique meshes.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                            19
+ 19 / Blender garment production
+ Repeatable authoring workflow
+
+
+ 01 / Reference and fit
+ Use approved male/female body masters in neutral A- or T-pose. Model a shirt from duplicated torso
+ geometry or manually build garment panels; use mirror, shrinkwrap with offset and solidify where
+ appropriate. Apply necessary modifiers before export. Shoes use foot references; rigid accessories use
+ attachment sockets.
+
+ 02 / Topology and UV
+ Retopologise AI or simulated meshes. Use clean edge loops at shoulders, elbows, hips and knees; avoid
+ nonmanifold geometry, tiny disconnected pieces and excessive subdivisions. UV unwrap, bake detail from
+ high-poly masters, and use consistent stylised PBR materials.
+
+ 03 / Rigging
+ Transfer weights from the reference body, normalise and limit influences to four where supported. Inspect
+ deformation manually. Use the same bone names, hierarchy and bind pose. Clothing follows skeletal
+ motion; do not create separate dance clips for each garment.
+
+ 04 / Body variants
+ Use compatible garment morph targets or pre-fitted variants for the eight body presets per family. For
+ major proportions, use corrective shape keys and family-specific meshes. Body masks hide covered
+ polygons; do not hide exposed skin. Define layer and conflict rules for shirts, jackets, dresses and shoes.
+
+ 05 / Motion QA
+ Test neutral, seated, crouched, arms raised, walking, turning and dancing at extreme supported morphs.
+ Correct clipping, weight errors and silhouette distortion. Bake loose garment movement or use simple
+ secondary bones; avoid live cloth simulation in the first mobile release.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                            20
+ 20 / Asset contracts and automation
+ From .blend master to published GLB
+
+
+ Source standard
+ Keep editable .blend files and high-resolution textures in a private source library. Standardise metres,
+ transforms, origin, forward/up axes, naming, bone IDs, morph IDs, socket IDs and material names. Export
+ glTF 2.0 binary with baked animations; verify coordinate conversion and bind pose in the target renderer.
+
+ Automation
+ Create Blender background-mode Python scripts for batch export, naming checks, mesh statistics, UV and
+ texture checks, weight normalisation, morph presence, thumbnail renders and manifest generation.
+ Example invocation: blender -b master.blend -P export_nashling.py -- --asset-id top_001. Script must fail
+ on missing required bones or unsupported external references.
+
+ Manifest
+ Each asset version includes ID, catalogue, rig family, slot, layer, conflicts, supported body presets, morph
+ IDs, quality variants, byte sizes, SHA-256 hashes, thumbnail, material variants, entitlement, license record
+ and minimum runtime version. Clips include duration, loop flag, rig family and root-motion policy.
+
+ Publication
+ Validate GLB with Khronos glTF Validator; load on both mobile platforms. Upload immutable versioned
+ objects to staging, publish manifest only after approval, and keep last-known-good versions for rollback.
+ Never overwrite a live binary at the same cache URL.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                             21
+ 21 / Mobile renderer and interaction
+ Architecture decision and prototype
+
+
+ Candidate A
+ React Native + Expo GL + Three.js / React Three Fiber native. Audit exact Expo SDK, React Native
+ architecture, dependency compatibility, GLTFLoader, texture decoder support and native build
+ requirements. Use a development build if Expo Go cannot support dependencies. Do not assume browser
+ APIs exist in React Native.
+
+ Candidate B
+ A native renderer such as Filament via a maintained React Native binding, if compatible with both
+ platforms. Compare animation, morphs, texture support, integration effort and memory. Avoid maintaining
+ separate iOS and Android engines unless the shared approach fails.
+
+ Interaction implementation
+ Use a single scene, perspective camera, controlled orbit target and bounded zoom. Horizontal drag
+ changes yaw; pinch changes camera distance; clamp pitch and distance; reset and focus buttons restore
+ framing. Gesture Handler coordinates with scrollable wardrobe sheets. Keep per-frame changes outside
+ React state; update scene transforms in render loop.
+
+ Animation controller
+ Load shared clips; use animation mixer, crossfade idle to preview and back, handle loop and one-shot
+ completion, reset on character change. Apply morph weights and attachment transforms consistently.
+ Keep camera interaction independent of animation. Provide reduced-motion and pause controls.
+
+ Decision gate
+ Prototype the same rigged asset, outfit switch, morph and clip on physical iPhone and Android. Compare
+ frame time, peak memory, visual fidelity, build size and developer effort. Select renderer only after
+ evidence; record rejected alternatives.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                        22
+ 22 / On-demand delivery and caching
+ Do not download the whole wardrobe
+
+
+ Open sequence
+ Display cached static portrait and studio shell immediately. Fetch small versioned catalogue metadata and
+ paginated thumbnails. Load only equipped character, visible wearables and idle clip. Prefetch adjacent
+ selections when idle and network conditions permit. Load other clips only on preview.
+
+ Download manager
+ Deduplicate requests by asset ID/version/quality; prioritise current selection; begin with two concurrent
+ downloads; cancel obsolete requests on rapid taps. Use temporary files, verify length and hash, then
+ atomically move into cache. Retry transient failures with exponential backoff and jitter. Preserve last valid
+ appearance on failure.
+
+ Cache layers
+ Use memory cache for active decoded resources, bounded disk LRU for compressed binaries, and CDN
+ caching for immutable authorised objects. Pin equipped assets and offline fallback. Start with 150 MB disk
+ cache, configurable after measurement. Evict unpinned least-recently-used assets; clear private state on
+ logout.
+
+ Offline and entitlement
+ Allow cached permitted assets and draft editing offline. Server validates final equip on sync; resolve
+ conflicts using appearance version. Use short-lived authorised URLs for restricted assets; do not claim
+ downloaded assets are impossible to extract. Preserve ownership and expiry policy from approved product
+ rules.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                              23
+ 23 / Compression and graphics budgets
+ Starting targets, not measured guarantees
+
+
+ Geometry
+ Start with 15k / 30k / 50k visible triangles for low / medium / high complete avatar respectively; count
+ equipped garments too. Prefer shared geometry and materials, mesh simplification and texture atlases.
+ Benchmark Meshopt and Draco decode time and file size; ship only formats supported by the selected
+ mobile loader.
+
+ Textures
+ Use 512 / 1024 / 2048 maximum texture dimensions by tier where appropriate; avoid 2048 for small
+ accessories. Prefer KTX2/Basis Universal if the runtime supports transcoding and GPU formats; otherwise
+ use compatible PNG/JPEG/WebP after validation. Use mipmaps and correct sRGB/linear channels.
+ Measure decoded GPU memory, not only file size.
+
+ Payload
+ Pilot goal: initial equipped avatar 2-5 MB compressed, individual wearable 100-500 KB where practical, clip
+ 50-300 KB. These are budgets to tune, not rejection rules without visual review. Avoid bundling all 100
+ characters. Share skeletons, palettes, textures and clips where safe.
+
+ Rendering
+ Low tier: 30 FPS cap, simplified lighting, no real-time shadows, reduced render scale. Medium: 30-60 FPS,
+ modest lighting and optional baked/contact shadows. High: 60 FPS target, higher resolution and optional
+ effects. Keep visual identity and features consistent; quality tier affects rendering, not subscription access.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                            24
+ 24 / Adaptive performance and memory
+ Protect battery and responsiveness
+
+
+ Frame budget
+ 60 FPS allows about 16.7 ms per frame; 30 FPS allows 33.3 ms. Measure actual frame times, p95,
+ dropped frames and thermal state where exposed. Start conservatively; use rolling windows and
+ hysteresis. Example: lower render scale or effects after 3 seconds of sustained missed budget; restore one
+ step after 15 seconds stable. Tune on devices.
+
+ Memory lifecycle
+ Reference-count shared textures and meshes; release unused geometry, materials, textures, animation
+ mixers and render targets. Cancel loads on unmount, stop render loop on hidden/background screens,
+ release GL context when appropriate. Do not dispose shared resources still in use. Test repeated
+ open/close and wardrobe switching for leaks.
+
+ Device conditions
+ Use capability checks and measured performance rather than OS name alone. Respect low-power and
+ reduced-motion settings, memory warnings and thermal signals where available. Fall back to static preview
+ on unsupported GPU, context loss or persistent failure. Restore scene from saved appearance when
+ possible.
+
+ Performance instrumentation
+ Record time to first usable preview, download/decode/upload times, p50/p95 frame time, peak
+ process/GPU memory where measurable, cache hit rate, crash and ANR rates. Do not collect raw face
+ data or unnecessary personal information. Compare release builds, not development-mode timings.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                       25
+ 25 / Scaling and in-app rendering
+ One engine, multiple presentation modes
+
+
+ Static identity
+ Generate a portrait from the saved appearance using validated offscreen rendering or a controlled render
+ service if required. Upload versioned thumbnail; use existing avatar component in inbox, lists, dock and
+ maps. Preserve user-selected photo identity. Update cache key when appearance changes.
+
+ Animated surfaces
+ Use live 3D only in Studio and optionally focused profile. For stickers, cards, calls and plan celebrations,
+ use short pre-rendered clips or lightweight sprites where supported; static fallback for unsupported
+ playback. Cache by appearance version, clip and quality; render on demand, not every possible
+ combination.
+
+ Infrastructure
+ Store immutable assets in object storage behind CDN; keep catalogue and grants in database. Paginate
+ by category and use indexed queries. Use background jobs for thumbnail or media generation if required;
+ deduplicate by content hash, cap concurrency, retry and dead-letter failures. Monitor egress and storage.
+
+ Illustrative scale
+ At 10,000 users downloading 20 MB of new assets monthly, delivery is roughly 200 GB/month before CDN
+ effects; at 100,000 users it is 2 TB/month. Actual cost depends on provider, cache hit rate and usage.
+ Measure before promising unlimited media generation. Avoid premature infrastructure migration.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                             26
+ 26 / Release tests and agent handoff
+ Evidence before mass production
+
+
+ Device matrix
+ Test iPhone 11 Pro, a newer iPhone, low-memory Android and midrange Android; include actual supported
+ OS versions. Test release builds on Wi-Fi, throttled mobile network, offline, low battery,
+ background/resume and interrupted downloads.
+
+ Acceptance gates
+ Pilot: one character per family, five garments per family, ten clips, at least two contrasting body presets;
+ correct rotation, zoom, facial morphs and outfit fit. Target sustained 30 FPS on baseline and 60 FPS on
+ capable devices, with no crashes or growing memory across 20 studio reopen cycles. Record p95 frame
+ times and exceptions. No claim of passing until measured.
+
+ Integration tests
+ Verify legacy selector migration, catalogue isolation, preview versus equip, server-side grants, seasonal
+ retention, cross-device save, portrait propagation, cache invalidation, offline recovery and reduced motion.
+ Check malformed assets, expired URLs, rapid taps and concurrent saves.
+
+ Required deliverables
+ Repository audit; renderer decision record; source .blend masters; exported GLBs; asset manifest and
+ license ledger; Blender scripts; mobile prototype; profiling report; cost estimate; defect list; rollback plan;
+ phased backlog. Claude and Codex must report actual results, not mark untested work complete.
+
+ Expansion gate
+ Founder approves visual quality and measured performance before bulk production. Publish small batches
+ with QA and rollback. Additional premium characters, catalogue split and release cadence remain subject
+ to approval. No code or assets have been created or tested by this document.
+
+
+
+
+NASHES / NASHLING STUDIO / V4 PRODUCTION SUPPLEMENT                                                                27
+

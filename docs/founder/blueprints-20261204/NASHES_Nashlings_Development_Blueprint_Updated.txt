@@ -1,0 +1,372 @@
+ 00 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Nashlings: from character art to living
+ identity
+ NASHES • Product & engineering specification • November 2026
+ Implementation handoff for Claude, Codex and Blender. Proposed architecture, not an assertion that these
+ features already exist.
+
+ Product vision
+ Create a collection of 100 recognisable 3D Nashlings with expressive faces, full bodies, interchangeable
+ outfits and reusable animations. A still portrait remains the everyday identity; the same character comes
+ alive at meaningful moments.
+
+ Commercial direction
+ NASHES Plus is USD 10.99 per month. Premium personalisation should add genuine enjoyment without
+ degrading the free experience. Basic identity and core planning remain free. Exact free animation
+ allowances and premium entitlement rules require founder approval.
+
+ Design principles
+ Preserve the original character identities. Avoid constant motion, intrusive upsells and expensive live 3D
+ rendering throughout the app. Seasonal assets should remain in the user collection after the season ends.
+ Decide separately what happens after a subscription expires.
+
+ Reading guide
+ 01 Asset production • 02 Rigging and animation • 03 Wardrobe • 04 App architecture • 05 Experience
+ surfaces • 06 Interaction rules • 07 Data and entitlements • 08 Performance and security • 09 Delivery and
+ testing • 10 Agent handoff.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                      1
+ 01 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Character production in Blender
+ Inventory before generation
+ Create a manifest for all 100 Nashlings: stable ID, reference head, expressions, full-body art, proportions,
+ palette, silhouette, clothing, source and usage rights. Identify body families and non-humanoid exceptions.
+ Do not overwrite the existing artwork.
+
+ Pilot character
+ Choose one representative character and one contrasting body type. Use front, side and back references
+ in a neutral A-pose or T-pose. If references are only images, create or reconstruct a true mesh. Meshy or
+ Tripo may accelerate drafts; verify licensing, likeness, geometry and consistency before adoption.
+
+ Production workflow
+ Import references into Blender; model or clean the generated mesh; retopologise around shoulders,
+ elbows, hips, knees, mouth and eyes; unwrap UVs; create materials; separate removable garments and
+ accessories; apply transforms; rig and skin; test deformations; export and validate.
+
+ Shared standard
+ Use metres, consistent scale and origin, a documented forward direction, neutral pose, canonical bone
+ names and material conventions. Keep editable .blend masters and source textures. Export runtime GLB
+ files with versioned names. Validate coordinate conversion and animation playback in the chosen mobile
+ renderer.
+
+ Quality gate
+ Compare front, side and three-quarter views with the reference. Check silhouette, expression likeness,
+ seams, normals, UVs, eye alignment and skin weights. Approve the pilot before batch conversion.
+ AI-generated geometry is not assumed to be production-ready.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                        2
+ 02 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Reusable body and facial animation
+ Body skeleton
+ Define a canonical humanoid rig: root, pelvis, spine, neck, head, clavicles, arms, hands, legs and feet. Add
+ fingers where necessary. Use Blender Rigify or compatible rigging tools for authoring; export only the
+ deform skeleton. Standardise rest poses and bone mapping.
+
+ Retargeting
+ Create animation clips once and retarget them to compatible characters. Mixamo can supply initial
+ humanoid motion; Cascadeur or Blender can refine stylised movement. Bake constraints to deform bones.
+ Check feet, hands, joint limits and proportions on each body family. Different rigs may need adapted clips.
+
+ Facial animation
+ Use shape keys for blink, smile, frown, surprise, brow raise, mouth open and other expressions.
+ Standardise names and ranges. Build a small expression set first; expand toward ARKit-compatible facial
+ coefficients only if camera tracking is approved. A compatible face mesh is required.
+
+ Starter clip library
+ Idle breathing, blink, wave, nod, laugh, happy jump, clap, dance, thinking, sad, surprised and goodbye.
+ Each clip has an ID, duration, loop flag, compatible rig family and transition rules. Keep gestures short;
+ avoid exaggerated motion in functional screens.
+
+ Playback controller
+ States: idle, gesture, expression, transition, paused. Blend body clips where supported; layer facial
+ expressions independently. Return to idle after one-shot gestures. Cancel or pause when the screen loses
+ focus. Do not queue unlimited reactions.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                        3
+ 03 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Customisation and seasonal wardrobe
+ Modular assets
+ Separate body, hair, top, bottom, full outfit, footwear, headwear, eyewear and handheld props. Skinned
+ clothing shares the character rig; rigid accessories attach to named sockets. Use body-family compatibility
+ metadata rather than assuming one garment fits every character.
+
+ Clipping and fit
+ Weight garments to the same deform skeleton. Test extreme poses and sitting, dancing and walking. Hide
+ covered body regions where appropriate; use mutually exclusive slots for conflicting items. Provide fitted
+ variants for different proportions. Avoid runtime cloth simulation initially.
+
+ Nashling Studio
+ Offer rotate, zoom, reset view, outfit preview, expression and animation preview, owned collection and
+ save/cancel. Preview changes locally; persist only on save. Generate a fresh static portrait from the saved
+ appearance, with a fallback to the existing portrait if rendering fails.
+
+ Seasonal collections
+ Release themed outfits, accessories, animations, profile effects and NashCards. A season controls
+ discovery and acquisition, not automatic deletion. Record acquired items permanently in the collection.
+ Subscription expiry and purchased versus subscription-unlocked usage rights must be explicitly defined
+ before billing.
+
+ Asset workflow
+ Design garments in Blender, assign stable IDs, export GLB and thumbnails, validate compatibility, publish
+ to staging, approve, then release. Store source files separately from public runtime assets. Maintain a
+ rollback version and never silently replace an owned design.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                       4
+ 04 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Mobile integration architecture
+ Rendering strategy
+ Use a hybrid system: static portraits for lists and navigation; pre-rendered short animations for common
+ reactions; interactive 3D only in focused views such as Studio and profiles. Do not mount a 3D renderer for
+ every avatar.
+
+ Technology evaluation
+ NASHES uses an Expo/React Native workflow. Prototype a compatible Three.js / React Three Fiber native
+ renderer with Expo GL, or evaluate a native renderer if necessary. Verify actual package versions, GLB
+ skinning, morph targets, texture support, device compatibility and development-build requirements. Do not
+ assume Expo Go supports every native dependency.
+
+ Asset delivery
+ Publish immutable versioned GLB, textures, thumbnails and animation previews through object
+ storage/CDN. Fetch a small manifest first, load only selected characters and assets, cache locally with size
+ limits and eviction. Use a static fallback during downloads, errors and offline operation.
+
+ Application modules
+ NashlingAvatar: portrait and fallback. NashlingPlayer: bounded animation playback. NashlingViewer:
+ interactive scene and camera. NashlingStudio: wardrobe editor. AssetRegistry: manifest, compatibility and
+ cache. EntitlementService: access decisions. EventAdapter: maps application events to approved clips.
+
+ Integration boundary
+ Keep character state independent of chat, planning, maps and calls. Existing features publish semantic
+ events; the avatar layer consumes them without controlling the business transaction. A failed animation
+ must never block a plan, message or call.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                        5
+ 05 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Where Nashlings live in NASHES
+ Profiles and identity
+ Static portrait in inbox, group members, search and navigation. In a full profile, optionally show an
+ interactive full-body Nashling with idle motion, tap-to-wave and signature gesture. Respect users who
+ choose a real profile photo instead.
+
+ Chat and stickers
+ Provide a sticker picker for expressions and gestures. Send a versioned sticker reference with a static
+ preview and supported animated media. Recipients can view premium stickers without subscribing. Shared
+ friend stickers are a later feature with appropriate consent and appearance controls.
+
+ Group planning and progression
+ On successful acceptance, show a brief celebration from the accepting member. When all required
+ members confirm, optionally show a group celebration. Use actual confirmed state, not speculative
+ animation. Never replay every time a screen refreshes.
+
+ Voice and video calls
+ Use a lightweight animated portrait on incoming calls. Optional speaking reactions during voice calls may
+ use local audio activity, not inferred emotions. Real-time facial tracking or avatar video replacement is a
+ separate later project.
+
+ NashCards and Afterglow
+ Add character poses and animated invitations to premium templates. Export shareable media with a static
+ fallback. For milestones, completed outings and memories, offer optional short celebrations without
+ interrupting the core flow.
+
+ Group maps
+ During an active outing, use static or lightweight Nashling markers for consenting members. Arrival
+ gestures may appear after confirmed arrival. Never infer or disclose location without permission. Live 3D
+ map characters are deferred.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                       6
+ 06 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Interaction and motion rules
+ Event mapping
+ profile.opened -> idle; avatar.tapped -> wave; plan.accepted -> happy jump; group.confirmed -> clap;
+ plan.completed -> celebration; call.incoming -> greeting. These are proposed semantic event names, not
+ existing code contracts.
+
+ Motion hierarchy
+ Everyday identity stays still. Focused screens may have subtle idle movement. Meaningful events trigger
+ short one-shot gestures. Explicit user actions can preview longer dances. No automatic sound or repeated
+ full-screen celebrations.
+
+ Accessibility
+ Respect reduced-motion settings and provide a dedicated animation preference. Offer static equivalents
+ for all actions, readable status text and accessible controls. Pause off-screen animation and avoid flashing
+ effects.
+
+ Profile decoration
+ Animated backgrounds, frames and decorative particles are independent assets, not baked into the 3D
+ character. Render them with lightweight native animation, Rive or Lottie where compatible. Keep profile
+ information legible and preserve the dark NASHES design language.
+
+ Failure behaviour
+ If a clip is unavailable, show the portrait or neutral pose. If a wardrobe item is incompatible, explain before
+ saving. If a user changes character, retain owned assets and offer compatible items only. Never discard a
+ collection due to an asset download error.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                           7
+ 07 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Data, ownership and premium access
+ Proposed records
+ characters: id, rig_family, version, model_uri, portrait_uri, status. assets: id, slot, compatible_families,
+ version, uri, thumbnail, access_type, collection_id. clips: id, rig_family, uri, duration, loop. collections: id,
+ start_at, end_at, status.
+
+ User state
+ user_nashling: user_id, character_id, appearance_version, equipped_asset_ids, signature_clip_id,
+ portrait_uri. user_asset_grants: user_id, asset_id, source, granted_at, usage_policy. Store entitlement
+ state separately from ownership history.
+
+ Access policy
+ Free users keep core planning, ordinary identity and basic customisation. Plus unlocks advanced
+ personalisation, exclusive assets and additional animations. Exact catalogue split is pending. Verify
+ subscription and grant status server-side; do not trust client flags. Do not require recipients to subscribe to
+ see shared media.
+
+ Persistence and concurrency
+ Validate slot and compatibility rules on save. Use version checks to prevent overwriting newer edits from
+ another device. Preserve old appearance versions where needed for shared cards or stickers. Use stable
+ asset IDs and migrations for catalogue changes.
+
+ Privacy and rights
+ Store only required appearance metadata. Camera tracking should be optional, permission-based and
+ processed locally where feasible. Avoid retaining raw face video. Confirm rights for all generated,
+ purchased and third-party assets before commercial release.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                             8
+ 08 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Performance, reliability and security
+ Initial engineering targets
+ Proposed pilot targets, not measured results: one active interactive scene, 30 fps minimum on target test
+ devices where feasible, 60 fps aspirational, initial character payload around 2–5 MB compressed, texture
+ sizes typically 512–1024 px. Adjust after profiling visual quality and memory.
+
+ Optimisation
+ Use low-poly meshes, texture atlases, shared materials, level-of-detail variants if useful and supported
+ compression. Benchmark Draco or Meshopt geometry and KTX2 textures only after verifying decoder
+ support. Reuse cached resources and dispose of GPU objects when scenes close.
+
+ Lifecycle
+ Pause when backgrounded, hidden, low-power or reduced-motion mode applies. Avoid preloading all 100
+ models. Use bounded download concurrency, cache quotas and retry backoff. Monitor frame time,
+ memory, startup latency, crashes and data consumption.
+
+ Security
+ Restrict asset uploads to authorised staff; validate MIME, size, GLB structure and references; reject
+ untrusted external URIs and malformed content. Apply access policies to private user data and grants. Use
+ signed URLs where appropriate, server-side validation and rate limits. No client-side secrets.
+
+ Operational cost
+ Measure storage, CDN egress, rendering workload and asset-production time before promising unlimited
+ releases. Prefer on-device rendering and reusable assets; pre-render popular sticker variants where
+ economical. Do not create every possible outfit-animation combination in advance.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                     9
+ 09 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Phased delivery and acceptance tests
+ Phase 0 - audit
+ Inspect existing artwork, repository, Expo version, avatar components, profile/chat/planning flows and
+ storage policies. Record current behaviour and obtain approval for the proposed architecture. No
+ destructive changes.
+
+ Phase 1 - proof of concept
+ Produce one rigged character, five compatible outfits and ten reusable clips. Demonstrate facial
+ expressions, wardrobe switching, portrait export and mobile playback. Test on iPhone 11 Pro and a
+ representative lower-end Android device.
+
+ Phase 2 - vertical slice
+ Integrate Studio, interactive profile, static identity and one chat sticker plus one plan celebration. Add
+ persistence, cache, reduced-motion handling and server-validated grants. Test offline, backgrounding,
+ errors and subscription changes.
+
+ Phase 3 - catalogue rollout
+ Validate a contrasting body family; establish batch export scripts and QA checklist. Convert remaining
+ characters in batches, not all at once. Publish only approved assets. Add seasonal collections and
+ premium NashCards.
+
+ Phase 4 - expansion
+ Add group celebrations, incoming-call gestures, shared stickers and optional map presence. Evaluate
+ facial tracking separately. Each feature requires a measured performance and privacy review.
+
+ Release gate
+ Verify appearance consistency, animation retargeting, no major clipping, persistence across devices,
+ entitlement enforcement, recipient playback, offline fallback, reduced motion, no regression in core flows
+ and acceptable memory/frame time. Report actual measurements and unresolved defects.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                      10
+ 10 / NASHLINGS TECHNICAL BLUEPRINT
+
+ Handoff instructions for Claude and Codex
+ Copy-ready implementation brief
+ Use this specification as the proposed Nashlings product and technical direction. First audit the existing
+ NASHES repository and character assets. Identify the current avatar implementation, mobile runtime,
+ backend schema, storage and relevant screens. Do not assume any proposed module or table already
+ exists.
+
+ Claude responsibilities
+ Develop the asset standard, rig and wardrobe conventions, visual interaction specification, Blender
+ production checklist and architecture alternatives. Review the pilot for identity consistency, usability,
+ motion quality and maintainability. Identify unresolved product decisions.
+
+ Codex responsibilities
+ Inspect the codebase and produce a scoped implementation plan. Build the smallest renderer proof of
+ concept, then the vertical slice after approval. Add typed contracts, migrations where necessary, access
+ policies, tests and documentation. Preserve existing behaviour and avoid unrelated refactors.
+
+ Blender workflow automation
+ Create repeatable export and validation scripts for naming, transforms, skeleton compatibility, shape keys,
+ textures and clip metadata. Keep source masters and generated runtime assets separate. Produce a
+ manifest and validation report per batch.
+
+ Required outputs before expansion
+ Repository audit; asset inventory; architecture decision record; pilot .blend and GLB assets; compatibility
+ manifest; mobile demo; test and profiling report; estimated ongoing costs; phased backlog. Stop for
+ founder approval before mass conversion or billing changes.
+
+ Open decisions and limitations
+ Existing 100 source assets and repository were not inspected for this document. Renderer choice, rig
+ families, asset budgets, free/premium split, post-expiry rights and advanced feature timing are proposals
+ requiring validation. No code, Blender models or animations have been created by this specification.
+
+
+
+
+NASHES / NASHLINGS DEVELOPMENT BLUEPRINT                                                                       11
+

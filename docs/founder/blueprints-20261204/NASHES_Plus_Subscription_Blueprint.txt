@@ -1,0 +1,226 @@
+ NASHES Plus
+ Commercial promise
+
+ USD 10.99 per month
+ One optional subscription tier. All consumer AI features belong to Plus; no AI credits, token
+ purchases, paid top-ups or additional AI tiers. Core planning and discovery remain free.
+
+ Eight value pillars
+ NDI; Personal Financial Insights; Advanced Personalisation and Nashling Studio; Side Plans;
+ Photo Memory; Exclusive Savings, Rewards and Experiences; Advanced Afterglow; Social
+ Experiences.
+
+ Free foundation
+ NNI deterministic budget fit, venue search, filters, NashIt, ordinary group planning, voting,
+ messaging, calls, standard memories and basic avatar identity remain free. Plus must add value
+ rather than remove existing utility.
+
+ Availability
+ This is the approved product direction, not a claim of live implementation. Partner-dependent
+ rewards, external fulfillment and engineering details require validation.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                      1
+ 01 / NASHES Deep Intelligence
+ Conversational mini-app
+ Domain-specific assistant for lifestyle, venues, budgets, experiences and planning. It is not a
+ general programming or research chatbot. Ask naturally, refine options and request actionable
+ recommendations.
+
+ Agentic actions
+ Search and save venues, create solo/group plans, group chats, Side Plans, reminders, checklists
+ and financial reports through authorised tools. Use deterministic NNI for arithmetic and budget
+ fit. Confirm external purchases and reservations; never imply success without evidence.
+
+ Meal planning example
+ For a couple with GHS 500 and two to three hours, return four or five feasible cozy venues;
+ replace the active list with new options on request. Compare verified menus, starters, mains,
+ sides, proteins, drinks and water for two; flag missing prices and budget uncertainty.
+
+ Group intelligence
+ A subscriber can invoke NDI in a group. It can share cards, compare options, create polls and
+ progress a plan only when agreed conditions are met. Free participants can view and participate;
+ no impersonation or override of votes.
+
+ Value and safeguards
+ Reduces research and coordination time. Route tasks to appropriate models, cache stable facts
+ and enforce internal abuse and reliability safeguards without selling extra AI usage.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                        2
+ 02 / Personal Financial Insights
+ Spending dashboard
+ Daily, weekly, monthly and yearly views of recorded or confirmed expenses, grouped by
+ category and plan. Show actual versus planned spend, trends and budget remaining.
+
+ Smart insights
+ Explain changes, surface overspending alerts, suggest savings and forecast future lifestyle
+ expenditure with clear assumptions. Produce monthly lifestyle reports.
+
+ Privacy and accuracy
+ No bank access is assumed. Allow corrections and distinguish estimates from confirmed
+ transactions. Financial insights are informational, not investment advice.
+
+ Value
+ Users can understand where leisure money goes and make better budget decisions before
+ committing to an outing.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                   3
+ 03 / Advanced Personalisation and
+ Nashling Studio
+ Free studio
+ All original 100 base Nashlings, basic body and skin customisation and core identity remain free.
+ Preserve character identities and use the account-specific catalogue direction.
+
+ Plus studio
+ Additional exclusive characters, clothing, accessories, animations, profile frames and
+ backgrounds, chat themes, app appearance and premium NashCards. Interactive 3D editing with
+ lightweight static avatars elsewhere.
+
+ Entitlements
+ Subscription-only assets become inactive on expiry; saved looks remain for restoration.
+ Permanently granted seasonal assets and purchased collectibles remain unlocked. The proposed
+ 60/40 fashion split and catalogue counts require final asset audit.
+
+ Value
+ Personal identity and expression across profiles, chat, celebrations, cards and memories. No
+ purchase is needed to have a complete basic avatar.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                         4
+ 04 / Side Plans
+ Occasion workspace
+ Premium internal mini-app for birthdays, graduations, proposals, anniversaries, vacations, family
+ events and other milestones. Separate navigation for overview, tasks, discovery, maps,
+ inspiration, people, itinerary, orders, intelligence, documents and Afterglow.
+
+ Intelligent preparation
+ Generate actionable checklists, dependencies, reminders and budget allocations. Find venues,
+ cakes, gifts, photographers and other solutions from the catalogue first, with external fallback
+ where supported.
+
+ Budget and fulfillment
+ Track savings without holding funds. Suggest changes rather than silently editing plans. Orders,
+ delivery and reservations require verified integrations and user confirmation; actual goods and
+ services cost separately.
+
+ Value
+ A persistent preparation workspace that reduces forgotten tasks and makes complex occasions
+ manageable.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                         5
+ 05 / Photo Memory
+ Capture and extraction
+ Opt-in import of venue or ticket screenshots. Extract venue names, menu items, prices, dates,
+ locations and booking details; identify uncertain fields and ask for correction.
+
+ Actionable memory
+ Save relevant venues, create reminders or plans and link useful information to Side Plans. Do not
+ scan unrelated personal photos by default.
+
+ Technical direction
+ Prefer on-device Apple Vision where appropriate and NDI multimodal analysis when necessary.
+ No Google Vision dependency. Validate Android alternatives and obtain consent for cloud
+ processing.
+
+ Value
+ Turns screenshots into useful structured planning information instead of forgotten images.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                         6
+ 06 / Exclusive Savings, Rewards and
+ Experiences
+ Partner rewards
+ Future partner-funded discounts, birthday rewards, exclusive experiences, early reservations
+ and packages where contracts and availability support them.
+
+ Deal monitoring
+ Track eligible offers, send opt-in price alerts and show verified savings in a dashboard. Clearly
+ disclose conditions and expiry.
+
+ Value and limits
+ Potential monetary savings can offset the subscription cost, but no guaranteed savings or
+ partner availability is promised. Actual purchases are separate.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                         7
+ 07 / Advanced Afterglow
+ Free baseline
+ Standard memories, photos, videos and shared group memories remain free.
+
+ Plus enhancements
+ AI-generated recaps, cinematic highlights, intelligent organisation, timelines, premium
+ templates, annual lifestyle recaps and memory stories.
+
+ Privacy and cost
+ Respect participant permissions, deletion and sharing controls. Compress media, use efficient
+ delivery and avoid unnecessary autoplay. Measure storage, bandwidth and video processing
+ costs.
+
+ Value
+ Transforms recorded experiences into organised, meaningful keepsakes without charging
+ separately for ordinary Plus recaps.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                     8
+ 08 / Social Experiences
+ Intelligent coordination
+ Match group preferences, budgets and availability; suggest compromises and resolve planning
+ conflicts with participant consent.
+
+ Premium collaboration
+ Premium invitations, collaborative AI planning, relationship occasions and smart group expense
+ summaries. Free members can participate in subscriber-initiated plans.
+
+ Value
+ Less back-and-forth and more feasible shared experiences. Ordinary groups, messaging, calls,
+ votes and manual planning remain free.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                      9
+ Subscription lifecycle and value
+ delivery
+ Purchase and renewal
+ Use Apple IAP and Google Play Billing where required; eligible website purchases through
+ Paystack or Stripe if supported. Verify entitlements server-side, support restore, cancellation,
+ grace periods and refunds.
+
+ Expiry
+ Preserve user data and saved customisations. Disable subscription-only AI and premium actions
+ after entitlement ends; retain permanent purchases and grants. Provide clear free fallbacks.
+
+ Economics
+ USD 10.99 gross monthly; USD 131.88 for twelve monthly payments, not an annual plan. Target
+ AI cost around USD 1–2 per subscriber per month, subject to measurement. Taxes, payment fees
+ and infrastructure reduce available margin.
+
+ Acceptance
+ Test free/Plus boundaries, group participation, purchase/restore, expiry, data retention,
+ permissions, provider failure and AI cost telemetry. No routine paid AI top-ups. No guarantee of
+ specific partner savings.
+
+
+
+
+NASHES / PRODUCT SPECIFICATION / 25 NOV 2026                                                        10
+

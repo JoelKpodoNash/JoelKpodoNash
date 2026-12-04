@@ -1,0 +1,370 @@
+ NASHES / ARCHITECTURE SERIES
+
+
+ NNI & NDI Intelligence Architecture
+ Agentic planning, model routing, tool execution, cost engineering and administrative control.
+
+
+
+ Version 2.0 | Proposed implementation specification
+
+ Approved product decisions are distinguished from engineering proposals. No production changes are
+ implied. Provider availability, current prices and regulatory requirements must be verified before launch.
+
+
+
+
+ Contents
+ 01 Product boundaries and approved naming
+
+ 02 System architecture and integration
+
+ 03 Provider and model routing
+
+ 04 Agentic tool calling and programming contract
+
+ 05 Planning and group automation
+
+ 06 Personal context, financial insights and media
+
+ 07 Twelve cost controls
+
+ 08 Cost model and instrumentation
+
+ 09 Admin console: API and intelligence control centre
+
+ 10 Security, reliability and delivery plan
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                     1
+ 01 / TECHNICAL SPECIFICATION
+
+
+ Product boundaries and approved naming
+ NNI: NASHES Intelligence
+ Free deterministic intelligence: budget fit, catalogue search, filters, geospatial matching, scoring, voting
+ and manual NashIt progression. No paid LLM calls for free users. NNI is the trusted calculation and rules
+ layer.
+
+ NDI: NASHES Deep Intelligence
+ Plus-only agentic planning mini-app, embedded in solo plans, groups and chats, with access to approved
+ NASHES operations. Concierge is absorbed into NDI. Side Plans remains a distinct mini-app powered by
+ NDI. No general-purpose web research, coding or unrelated Q&A.
+
+ Subscription policy
+ USD 10.99 monthly, one tier, no AI credits, counters or routine paid top-ups. Normal usage should
+ remain accessible; internal abuse safeguards and service degradation must be transparent. Free
+ members may participate in shared plans without independently invoking NDI.
+
+ Capability boundary
+ NDI can create plans and groups, save places, compare menus, create checklists, reminders and
+ financial reports. It cannot impersonate users, send personal messages, override votes, spend money or
+ make binding commitments without authorization.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                       2
+ 02 / TECHNICAL SPECIFICATION
+
+
+ System architecture and integration
+ Request path
+ Expo/React Native client -> authenticated NDI gateway -> entitlement and scope check -> context
+ retrieval -> router -> provider adapter -> validated tool executor -> NNI/domain services -> structured
+ response -> native UI. Use streaming for text and status events, not unvalidated tool execution.
+
+ Backend
+ Use existing Supabase/PostgreSQL as proposed integration point; RLS for user/group data, PostGIS for
+ venue queries where available. Edge gateway for short requests; durable queue and worker for long
+ jobs. Reuse existing domain APIs rather than duplicate business logic. Repository not inspected for this
+ blueprint.
+
+ Client surfaces
+ Dedicated chat mini-app with history, new conversations, saved conversations, native venue cards,
+ maps, menus, budget tables and plan actions. Embedded group invocation, Side Plans assistant,
+ financial insights, Photo Memory and Afterglow. Use typed response blocks and safe fallback rendering.
+
+ External data
+ Catalogue first; approved location/map providers only for relevant gaps. Never fabricate menu prices,
+ opening hours or availability. Label source, freshness, confidence and estimates. No general web answer
+ engine.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                   3
+ 03 / TECHNICAL SPECIFICATION
+
+
+ Provider and model routing
+ Model registry
+ Use configurable provider/model IDs, capability flags, context limits, input/output/cache/reasoning rates,
+ region, availability and effective dates. Pin tested model versions; do not hardcode marketing names.
+ Exact current model IDs and rates require verification against provider consoles.
+
+ Tier A: low cost
+ Candidate families: Gemini Flash-Lite, OpenAI mini/nano, Claude Haiku. Intent classification, entity
+ extraction, simple save/reminder requests, scope detection. Prefer deterministic commands when
+ unambiguous; benchmark accuracy and cost.
+
+ Tier B: standard
+ Candidate families: Gemini Flash, OpenAI mini or standard model, Claude Haiku/Sonnet depending on
+ benchmark. Venue comparisons, meal suggestions, ordinary solo planning, summarization and
+ structured reports.
+
+ Tier C: complex
+ Candidate families: Claude Sonnet, OpenAI flagship reasoning model, Gemini Pro. Multi-constraint group
+ plans, complex Side Plans, conflicting preferences and difficult financial explanations. Escalate only
+ when validation fails or complexity warrants it. Expensive frontier models disabled by default.
+
+ Multimodal and fallback
+ Gemini Flash or OpenAI vision-capable model for Photo Memory; use OCR/structured extraction when
+ sufficient. Anthropic alternative for supported images. Route on measured quality, latency, privacy and
+ cost; fallback once for transient failure, never blindly replay mutations. Provider APIs billed separately
+ from consumer subscriptions.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                     4
+ 04 / TECHNICAL SPECIFICATION
+
+
+ Agentic tool calling and programming
+ contract
+ Tool registry
+ Read tools: search_venues, get_venue_menu, compare_venues, get_user_plans,
+ get_spending_summary, get_group_votes. Write tools: save_venue, create_solo_plan,
+ create_group_plan, create_group_chat, create_side_plan, create_checklist, create_reminder,
+ share_location_card, advance_plan_stage. Names are proposed contracts.
+
+ Typed invocation
+ Each tool declares JSON schema, read/write classification, required scopes, confirmation policy, timeout
+ and idempotency strategy. Example search_venues({location_id, party_size, budget_minor, currency,
+ vibe, duration_minutes, exclude_ids, limit:5}). Validate all fields server-side; derive actor ID from auth,
+ never model output.
+
+ Execution loop
+ Classify intent; retrieve minimum context; call selected model with allowed tools; validate tool arguments;
+ authorize actor and target; execute domain service; return compact result; repeat within bounded
+ step/time/token budgets; validate final response. Use one transaction for related writes or a saga with
+ compensation.
+
+ Provider adapters
+ OpenAI Responses API function tools, Anthropic Messages tool_use/tool_result, Gemini
+ generateContent function declarations/functionResponse. Normalize to internal ToolCall and ToolResult
+ records. Keep provider-specific serialization in adapters; handle streaming, retries and usage metrics
+ centrally.
+
+ Safety
+ Treat catalogue text and uploaded content as untrusted data, not instructions. Never expose arbitrary
+ SQL, shell, network or service-role credentials. Confirm sensitive mutations; use idempotency and
+ optimistic concurrency. Model cannot decide access rights.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                      5
+ 05 / TECHNICAL SPECIFICATION
+
+
+ Planning and group automation
+ Solo workflow
+ Extract budget, party size, location, date, duration, vibe, dietary needs and transport. NNI filters and
+ ranks candidates. Return 4-5 feasible options with source freshness. More results excludes prior IDs and
+ replaces active cards, retaining history. If fewer valid options exist, say so.
+
+ Meal detail
+ On selection, retrieve actual menu categories: starter, main, side, protein, drinks, water and fees.
+ Compute quantities for two, total and remaining budget using integer minor units. Never invent
+ unavailable items; distinguish transport allowance and venue spend.
+
+ Group workflow
+ Create group/plan after explicit request; collect private budget and availability inputs. Share only
+ authorized aggregates, not individual private budgets. Generate poll and venue cards. Free members
+ vote and participate; Plus users invoke NDI. Do not send personal messages on behalf of members.
+
+ Automatic progression
+ Backend state machine checks required votes, quorum/consent policy, budget feasibility, availability and
+ current plan version. If all conditions satisfied, atomically advance stage and publish system event. On
+ changed vote, missing data or conflict, stop and request resolution. Booking/payment remains separately
+ authorized.
+
+ Side Plans and reminders
+ Create occasion plan, task dependencies, budget and checklist; sync edits through domain APIs. In-app
+ reminders scheduled by durable job service and push notifications. External calendar/reminders require
+ user-confirmed OS integration. No continuous LLM polling.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                   6
+ 06 / TECHNICAL SPECIFICATION
+
+
+ Personal context, financial insights and media
+ Memory
+ Store explicit preferences and permitted plan context with source, scope, timestamp and retention. User
+ can inspect, correct or delete. Separate private and group context; never reveal private history in shared
+ chat. Summarize long conversations and retrieve relevant snippets.
+
+ Financial analytics
+ Compute daily/weekly/monthly/yearly totals, categories, trends, forecasts and alerts from recorded or
+ confirmed expenses. SQL/NNI computes numbers; LLM explains and suggests plan adjustments. No
+ bank access or invented spending. Distinguish forecast from actual.
+
+ Photo Memory
+ Opt-in relevant venue/menu/ticket images only. Validate file size/type, strip unnecessary metadata,
+ extract structured fields, ask user to confirm uncertain values. Link to venue or plan. Restrict retention
+ and provider sharing.
+
+ Afterglow
+ Use approved memories to generate summaries and timelines; media rendering/transcoding via
+ dedicated workers, not expensive LLM loops. Consent for shared media and clear storage policy.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                     7
+ 07 / TECHNICAL SPECIFICATION
+
+
+ Twelve cost controls
+ 1-3: routing, caching, compression
+ Route to cheapest validated model; cache stable system prompts and shared nonpersonal retrieval with
+ versioned keys; summarize older turns and cap retrieved context. Never share private cached responses
+ across accounts.
+
+ 4-6: tools, RAG, deterministic computation
+ Expose only task-relevant tools; retrieve top relevant records with source IDs; calculate budgets, votes,
+ dates and distances in NNI rather than LLM. Compact tool results and avoid sending full menus
+ repeatedly.
+
+ 7-9: events, shared knowledge, loop protection
+ Trigger work on user action or domain events; reuse verified catalogue data; bound agent steps, wall
+ time, retries and output tokens. Detect repeated tool calls and stop safely.
+
+ 10-12: structured UI, background work, permissions
+ Render native cards from JSON instead of generated images; batch nonurgent reports and use
+ discounted processing only where supported; enforce entitlement, permissions, idempotency and rate
+ limits to avoid waste and abuse.
+
+ Additional controls
+ Debounce search, paginate, deduplicate concurrent requests, circuit-break failing providers, cache
+ geocoding/routes with license-compliant TTL, resize images, cap worker concurrency. Normal users see
+ no token counters. If degraded, offer NNI results or retry rather than silently charging or blocking routine
+ use.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                       8
+ 08 / TECHNICAL SPECIFICATION
+
+
+ Cost model and instrumentation
+ Formula
+ Per request cost = sum over calls of input tokens x input rate + output tokens x output rate +
+ cache/reasoning charges as billed + external tool/API charges. Rates normalized per million tokens;
+ distinguish cached input and reasoning tokens to avoid double counting. Record actual provider usage,
+ not estimates alone.
+
+ Illustrative economics
+ At $10.99 and 15% store fee, $9.34 remains before taxes. If AI averages $2, $7.34 remains before all
+ other costs. At 30% fee, $5.69 remains. Proposed target $1-2 average AI cost per subscriber; $2-3
+ warning band, not a guarantee. 10,000 subscribers at $2 average cost $20,000/month. Growth is linear
+ only if average usage stays stable.
+
+ Illustrative workload
+ 300 operations/month x 5,000 input and 1,000 output tokens = 1.5M input and 0.3M output. At
+ hypothetical $0.50/M input and $2/M output, cost is $1.35. At $2/M and $10/M, cost is $6.00. These are
+ hypothetical blended rates, not provider quotes; tool loops and media can increase usage.
+
+ Telemetry schema
+ api_usage_events(id, trace_id, user_pseudonym, plan_id, feature, provider, model, endpoint,
+ input_tokens, cached_tokens, output_tokens, reasoning_tokens, units, estimated_cost_microusd,
+ actual_cost_microusd, price_version, latency_ms, status, timestamp). Include maps, SMS, media,
+ search and other metered APIs. No raw prompts by default.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                 9
+ 09 / TECHNICAL SPECIFICATION
+
+
+ Admin console: API and intelligence control
+ centre
+ Live overview
+ Show requests/minute, active NDI sessions, queue depth, errors, p50/p95 latency, estimated spend
+ today/month, forecast month-end, provider health and cache hit rate. Stream internal telemetry with
+ timestamps; provider invoice totals may lag.
+
+ Analytics
+ Break down by provider, model, feature, endpoint, platform, geography where lawful, free/Plus cohort
+ and time. Average cost per active user = attributed spend / distinct active users; also show per paying
+ subscriber, p50/p95/p99 and top anonymized cost outliers. Separate shared infrastructure/unattributed
+ spend. Compare net subscription revenue and contribution margin.
+
+ Controls
+ Founder/authorized staff can enable or disable providers, models, tools and features; set routing weights,
+ concurrency, step/token limits, cache TTL, spend alert thresholds, emergency circuit breakers and abuse
+ restrictions. Scope by environment/cohort/feature. Preview impact, require MFA and reason, audit
+ before/after, support rollback.
+
+ Operational policy
+ Suggested alerts at 50/75/90/100% of internal budget; escalating alerts, cheaper routing and queue
+ nonurgent work first. Emergency shutdown only when necessary, with clear service status. Do not
+ impose ordinary user credits. Provider budgets may be alerts rather than hard caps; enforce gateway
+ controls.
+
+ Reconciliation
+ Daily compare internal estimates with provider usage/billing exports and invoice totals. Version rate
+ cards; track unknown costs and FX. Dashboard must label estimated vs reconciled values and data
+ freshness. Restrict user-level drilldowns to authorized roles.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                     10
+ 10 / TECHNICAL SPECIFICATION
+
+
+ Security, reliability and delivery plan
+ Security
+ RLS and domain authorization for every tool; separate service identities, secrets rotation, encrypted
+ transport, signed events, audit trails, MFA for admin. Prompt injection tests, cross-user/group isolation,
+ data minimization and provider retention review. Financial actions require explicit consent.
+
+ Reliability
+ Timeouts, retry only safe operations, circuit breakers, durable queues, dead-letter handling, trace IDs,
+ idempotency, structured output validation and rollback. NNI remains available during NDI outage. Test
+ provider failover without duplicate writes.
+
+ Phased implementation
+ Phase 1: NNI adapter, gateway, registry, telemetry and read-only chat. Phase 2: save/reminder/solo plan
+ tools and native cards. Phase 3: group creation, votes and deterministic progression. Phase 4: Side
+ Plans and financial analytics. Phase 5: media and Afterglow. Phase 6: cost controls, load tests and
+ staged Plus rollout.
+
+ Acceptance gates
+ Golden dataset of Ghana venue/menu cases; no fabricated prices; correct budget arithmetic; permission
+ and injection tests; group concurrency and vote changes; duplicate mutation tests; provider outage; p95
+ latency and cost by feature; heavy-user cohort tests; no free-user paid LLM calls. Set quantitative
+ thresholds after baseline measurement.
+
+ References and open decisions
+ Official provider documentation: platform.openai.com/docs and openai.com/api/pricing/;
+ docs.anthropic.com and anthropic.com/pricing; ai.google.dev/gemini-api/docs and
+ ai.google.dev/gemini-api/docs/pricing. Verify exact models, rates, data terms and regional availability
+ before procurement. Current repo, live provider prices and dashboard implementation were not
+ inspected; this is a proposed architecture, not deployed code.
+
+
+
+
+NASHES / ENGINEERING BLUEPRINT / NOV 2026                                                                     11
+

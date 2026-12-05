@@ -401,6 +401,10 @@ Follow `docs/design/NASHES_BOARD_BUILD_PLAYBOOK.md` for every board. The essenti
 
 ## Learned log (append every new lesson, newest first, with the date)
 
+- **5 Dec 2026 — NASHES Line Art (Founder: "This is a part of NASHES, no doubt").** What's new cards are hand-drawn: white round-capped lines on charcoal `#15161B`, solid shapes `#24252A`, one purple `#A88BFF` accent per drawing, slightly imperfect curves, 14 px dotted paper texture, Sora titles, tags NEW (purple) / IMPROVED (white) / FIXED (charcoal). Each drawing draws itself stroke by stroke (about 1.1 s, staggered, purple last); tap opens a draggable sheet with Try it. Every update ships 1–3 cards drawn by the agent from the release note, approved by the Founder before publishing. Canon: `docs/design/NASHES_LINE_ART_CANON_20261205.md`.
+- **5 Dec 2026 — sheets are draggable (Founder).** Every sheet has a handle and resting heights; drag up for more, down to shrink or close, a flick carries it on; a drag starts only after the finger moves, so taps on buttons inside still work.
+- **5 Dec 2026 — Pick your ride is Board 18's ride sheet, always.** Getting there never makes its own ride picker; its Ride lane opens the approved ride sheet.
+
 - **3 Dec 2026 — nothing goes soft when pressed (Founder, app-wide audit).** Scaling a view on iPhone stretches a picture of it, so photos pixelate and text blurs. Rule: only icon-sized controls (72 pt or less) shrink whole; a button with its own fill shrinks only that fill (label stays true size); anything bigger with photos or text (story rings, cards, tickets, rows, tiles) dims instead; a selected tile never stays scaled; never put a live blur inside something that scales. Enforced in `FluidPressable` and the board kit `Press`.
 
 - **3 Dec 2026 (Founder):**
